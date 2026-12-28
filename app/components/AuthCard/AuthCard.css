@@ -1,0 +1,6 @@
+@layer components {
+  .auth { max-width: 26rem; margin: 1.5rem auto; background: #fff; border: 1px solid var(--line); border-block-start: 0.4rem solid var(--leaf); border-radius: 1.5rem; box-shadow: var(--shadow); padding: clamp(1.25rem, 5vw, 2.25rem); }
+  .auth h1 { text-align: center; margin-block-start: 0; }
+  .auth form, .auth .social { max-width: none; }
+  .auth-alt { text-align: center; margin-block-end: 0; }
+}

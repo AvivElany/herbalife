@@ -1,0 +1,8 @@
+@layer components {
+  .site-footer { background: var(--deep); color: #fff; padding-block: 2rem 1rem; border-block-start: 0.4rem solid var(--leaf); }
+  .site-footer a { color: #fff; }
+  .site-footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.35rem; }
+  .site-footer h2 { font-size: 1.05rem; }
+  .site-footer :focus-visible { outline-color: #fff; }
+  .columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1.5rem; }
+}

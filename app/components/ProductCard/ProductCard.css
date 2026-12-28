@@ -1,0 +1,8 @@
+@layer components {
+  .placeholder { display: grid; place-items: center; aspect-ratio: 4 / 3; border-radius: 0.5rem; background: linear-gradient(150deg, var(--tint), #cfe8ac); color: var(--deep); }
+  /* הכפתור נמתח על כל הכרטיס, כך שכולו לחיץ */
+  .card-open { display: inline; padding: 0; border: 0; border-radius: 0; background: none; color: inherit; font: inherit; text-align: start; }
+  .card-open::after { content: ''; position: absolute; inset: 0; border-radius: 1.25rem; }
+  .card-open:focus-visible { outline: none; }
+  .card-open:focus-visible::after { outline: 3px solid #1a73e8; outline-offset: -3px; }
+}

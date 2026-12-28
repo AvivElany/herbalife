@@ -1,0 +1,4 @@
+@layer components {
+  .skip-link { position: absolute; inset-inline-start: 0.5rem; top: -4rem; z-index: 10; background: #fff; padding: 0.6rem 1rem; }
+  .skip-link:focus { top: 0.5rem; }
+}

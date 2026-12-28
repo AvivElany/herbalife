@@ -1,0 +1,14 @@
+@layer components {
+  .product-dialog { width: min(46rem, calc(100% - 1.5rem)); max-height: calc(100dvh - 1.5rem); padding: 0; border: 0; border-radius: 1.5rem; background: #fff; color: var(--ink); box-shadow: 0 30px 80px -20px rgb(0 0 0 / 55%); overflow-wrap: anywhere; }
+  .product-dialog::backdrop { background: rgb(10 35 18 / 65%); }
+  .product-dialog-body { display: grid; grid-template-columns: 1fr 1.2fr; gap: 1.25rem; align-items: start; padding: 3.5rem 1.5rem 1.5rem; }
+  .product-dialog h2 { margin-block: 0.25rem; }
+  .product-dialog img { border-radius: 0.75rem; }
+  .product-dialog-close { position: absolute; top: 0.75rem; inset-inline-end: 0.75rem; width: 2.5rem; height: 2.5rem; padding: 0; border-radius: 50%; background: #fff; color: var(--ink); border-color: var(--control); font-size: 1.5rem; line-height: 1; }
+  .product-dialog-shipping { color: var(--muted); font-size: 0.9rem; }
+  :root:has(.product-dialog[open]) { overflow: hidden; }
+
+  @media (max-width: 40rem) {
+    .product-dialog-body { grid-template-columns: 1fr; padding-inline: 1rem; }
+  }
+}

@@ -1,0 +1,50 @@
+/* סדר השכבות: קומפוננטות תמיד גוברות על הבסיס, בלי תלות בסדר הטעינה */
+@layer base, components;
+
+@layer base {
+:root {
+  --ink: #16301d;
+  --muted: #50634f;
+  --brand: #2a6a24;
+  --deep: #12401f;
+  --leaf: #78be20;
+  --tint: #eaf5dc;
+  --accent: #2f7d22;
+  --sand: #f8faf3;
+  --line: #dce7cf;
+  --control: #768a70;
+  --shadow: 0 10px 30px -18px rgb(18 64 31 / 45%);
+  font-family: 'Heebo Variable', system-ui, 'Segoe UI', Arial, sans-serif;
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--sand);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; overflow-x: hidden; }
+img { max-width: 100%; }
+a, .link { color: var(--brand); }
+:focus-visible { outline: 3px solid #1a73e8; outline-offset: 2px; }
+h1, h2, h3 { line-height: 1.25; text-wrap: balance; }
+.wrap { width: 100%; max-width: 68rem; margin-inline: auto; padding-inline: 1.25rem; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+h2 { font-size: clamp(1.4rem, 3vw, 1.9rem); font-weight: 800; }
+nav ul { list-style: none; margin: 0; padding: 0; }
+main:focus { outline: none; }
+
+button, .button { font: inherit; cursor: pointer; display: inline-block; padding: 0.6rem 1.2rem; border: 1px solid var(--accent); border-radius: 2rem; font-weight: 600; background: var(--accent); color: #fff; text-decoration: none; }
+.button.secondary { background: transparent; color: var(--accent); }
+button:disabled { opacity: 0.6; cursor: wait; }
+button.link { background: none; border: 0; padding: 0.35rem 0; color: var(--brand); }
+button.danger { background: #a12622; border-color: #a12622; padding: 0.3rem 0.6rem; }
+
+.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.prose { max-width: 46rem; }
+.notice { background: #fdf3dc; border: 1px solid #e3c88a; border-radius: 0.5rem; padding: 0.6rem 0.9rem; }
+.error { color: #a12622; }
+.success { color: #1d6b3a; overflow-wrap: anywhere; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+}

@@ -1,0 +1,6 @@
+@layer components {
+  .distributor { background: var(--deep); color: #fff; font-size: 0.9rem; }
+  .distributor .wrap { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; padding-block: 0.4rem; }
+  .distributor a { color: #fff; }
+  .distributor :focus-visible { outline-color: #fff; }
+}

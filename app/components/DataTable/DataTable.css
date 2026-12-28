@@ -1,0 +1,4 @@
+@layer components {
+  table { width: 100%; border-collapse: collapse; background: #fff; }
+  th, td { text-align: start; padding: 0.6rem; border-block-end: 1px solid var(--line); overflow-wrap: anywhere; }
+}

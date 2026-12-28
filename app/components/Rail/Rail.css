@@ -1,0 +1,19 @@
+@layer components {
+  .section-head { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }
+  .section-head h2::after { content: ''; display: block; width: 3rem; height: 0.3rem; margin-block-start: 0.35rem; border-radius: 1rem; background: var(--leaf); }
+  .rail-wrap { position: relative; padding-inline: 3.25rem; }
+  .rail-arrow { position: absolute; top: calc(50% - 0.5rem); transform: translateY(-50%); z-index: 2; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; border-radius: 50%; background: #fff; color: var(--brand); border-color: var(--control); box-shadow: var(--shadow); }
+  .rail-arrow:hover { background: var(--brand); border-color: var(--brand); color: #fff; }
+  .rail-arrow.prev { inset-inline-start: 0; }
+  .rail-arrow.next { inset-inline-end: 0; }
+  .rail { list-style: none; margin: 0; display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 0.5rem 0.25rem 1.5rem; }
+  .rail li { flex: 0 0 min(17rem, 100%); scroll-snap-align: start; }
+
+  @media (max-width: 48rem) {
+    .rail-wrap { padding-inline: 2.25rem; }
+    .rail-arrow { width: 2.25rem; height: 2.25rem; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .rail { scroll-behavior: smooth; }
+  }
+}

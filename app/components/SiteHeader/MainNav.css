@@ -1,0 +1,12 @@
+@layer components {
+  .site-header nav ul { display: flex; flex-wrap: wrap; gap: 0.25rem 1.1rem; align-items: center; }
+  .site-header nav a { display: inline-block; padding-block: 0.35rem; text-decoration: none; }
+  .site-header nav a:hover, .site-header nav a[aria-current='page'] { text-decoration: underline; text-underline-offset: 0.35rem; }
+  .site-header nav a.login { background: var(--brand); color: #fff; border-radius: 2rem; padding-inline: 1.3rem; }
+
+  @media (max-width: 48rem) {
+    .site-header nav { display: none; width: 100%; }
+    .site-header nav.open { display: block; }
+    .site-header nav ul { display: grid; }
+  }
+}

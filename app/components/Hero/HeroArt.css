@@ -1,0 +1,12 @@
+@layer components {
+  .hero-art { width: 100%; max-width: 22rem; justify-self: center; }
+
+  @media (max-width: 48rem) {
+    .hero-art { max-width: 15rem; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .float { animation: float 6s ease-in-out infinite alternate; }
+    .float.slow { animation-duration: 8s; }
+    @keyframes float { to { transform: translateY(-10px); } }
+  }
+}

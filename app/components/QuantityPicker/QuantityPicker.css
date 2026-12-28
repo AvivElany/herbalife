@@ -1,0 +1,7 @@
+@layer components {
+  .quantity { display: inline-flex; align-items: center; gap: 0.35rem; direction: ltr; }
+  .quantity button { width: 2.5rem; height: 2.5rem; padding: 0; border-radius: 50%; background: #fff; color: var(--brand); border: 1px solid var(--control); font-size: 1.25rem; line-height: 1; }
+  .quantity button:disabled { cursor: default; }
+  .quantity input { box-sizing: border-box; width: 3.75rem; height: 2.5rem; margin: 0; padding: 0; text-align: center; font: inherit; color: var(--ink); background: #fff; border: 1px solid var(--control); border-radius: 0.5rem; appearance: textfield; }
+  .quantity input::-webkit-inner-spin-button { appearance: none; }
+}
