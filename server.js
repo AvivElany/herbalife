@@ -52,4 +52,14 @@ if (DEVELOPMENT) {
   app.use(await import('./build/server/index.js').then((mod) => mod.app))
 }
 
-app.listen(PORT, () => console.log(`Server is running on http://localhost:${PORT}`))
+app.listen(PORT, (error) => {
+  if (error) {
+    console.error(
+      error.code === 'EADDRINUSE'
+        ? `Port ${PORT} is already in use. Another server is probably still running: stop it (Ctrl+C) and try again.`
+        : error,
+    )
+    process.exit(1)
+  }
+  console.log(`Server is running on http://localhost:${PORT}`)
+})
