@@ -1,12 +1,14 @@
-// פרטי העסק. מופיעים בראש הדף, בפוטר ובעמודים המשפטיים.
-// שדה ריק מוצג כ"להשלים", וחובה למלא את כולם לפני פתיחה לקהל.
 export const BUSINESS = {
   siteName: 'אבישי · תזונה וליווי', // שם זמני
-  ownerName: 'אבישי', // שם מלא כפי שרשום בעוסק
-  dealerNumber: '', // מספר עוסק
+  ownerName: 'אבישי', // שם מלא כנמו שתרצי שיופיע באתר
+  dealerNumber: '', // מספר חבר הרבלייף
   address: '',
   phone: '050-6673527', 
-  email: '',
+  email: '', // כתובת מייל שאליה יגיעו הפניות מהאתר והיא תפורסם
+  social: {
+    facebook: '', // כתובת עמוד הפייסבוק של המפיצה
+    instagram: 'https://www.instagram.com/avishayelany', // כתובת עמוד האינסטגרם של המפיצה
+  },
 }
 
 export const SHIPPING = { fee: 25, freeFrom: 300, businessDays: 4 }
