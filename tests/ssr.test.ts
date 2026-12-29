@@ -88,6 +88,10 @@ test('loaders enforce roles', async () => {
     acceptTerms: true,
   })
   const manager = await signIn('/api/auth/login', { email: 'manager@example.test', password: PASSWORD })
+  for (const path of ['/he/orders', '/he/progress']) {
+    assert.equal((await page(path)).status, 302, path)
+    assert.equal((await page(path, customer)).status, 200, path)
+  }
   const developer = await signIn('/api/auth/login', { email: 'developer@example.test', password: PASSWORD })
 
   for (const [cookie, users, audit] of [

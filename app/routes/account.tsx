@@ -1,4 +1,5 @@
 import { redirect } from 'react-router'
+import { AccountNav } from '../components/AccountNav/AccountNav.tsx'
 import { PasswordForm } from '../components/PasswordForm/PasswordForm.tsx'
 import { ProfileForm } from '../components/ProfileForm/ProfileForm.tsx'
 import { userContext } from '../context.ts'
@@ -17,6 +18,7 @@ export default function Account({ loaderData }: Route.ComponentProps) {
   return (
     <>
       <h1>החשבון שלי</h1>
+      <AccountNav />
       <p dir="ltr">{user.email}</p>
       {user.mustChangePassword && <p className="error">הסיסמה אופסה. יש להחליף אותה לפני שממשיכים.</p>}
 

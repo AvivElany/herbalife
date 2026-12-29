@@ -1,10 +1,11 @@
 import './products.css'
 import { Link } from 'react-router'
 import { listProducts } from '../../server/services/catalog.ts'
-import { CATEGORIES, type Category } from '../../shared/catalog.ts'
+import { CATEGORIES, searchProducts, SORTS, type Category, type Sort } from '../../shared/catalog.ts'
 import { Pagination } from '../components/Pagination/Pagination.tsx'
 import { useProductDialog } from '../components/ProductDialog/useProductDialog.tsx'
 import { ProductGrid } from '../components/ProductGrid/ProductGrid.tsx'
+import { ProductSearch } from '../components/ProductSearch/ProductSearch.tsx'
 import type { Route } from './+types/products'
 
 const PAGE_SIZE = 16
@@ -19,10 +20,13 @@ export async function loader({ request }: Route.LoaderArgs) {
   const all = await listProducts()
   const keys = Object.keys(CATEGORIES) as Category[]
   const category = keys.find((key) => key === query.get('category'))
-  // לפי סדר הקטגוריות. בתוך קטגוריה הסדר הוא לפי שם
-  const matching = category
-    ? all.filter((p) => p.category === category)
-    : all.toSorted((a, b) => keys.indexOf(a.category) - keys.indexOf(b.category))
+  const inCategory = category ? all.filter((p) => p.category === category) : all
+  const search = {
+    q: (query.get('q') ?? '').trim().slice(0, 60),
+    flavor: query.get('flavor') ?? '',
+    sort: (Object.keys(SORTS) as Sort[]).find((key) => key === query.get('sort')) ?? 'category',
+  }
+  const matching = searchProducts(inCategory, search)
   const pages = Math.max(1, Math.ceil(matching.length / PAGE_SIZE))
   const page = Math.min(pages, Math.max(1, Math.trunc(Number(query.get('page'))) || 1))
   return {
@@ -30,20 +34,25 @@ export async function loader({ request }: Route.LoaderArgs) {
     categories: keys.filter((key) => all.some((p) => p.category === key)),
     category,
     total: matching.length,
+    search,
+    flavors: [...new Set(inCategory.flatMap((p) => p.flavors.map((f) => f.name)))].sort((a, b) => a.localeCompare(b, 'he')),
     page,
     pages,
   }
 }
 
-function href(category: Category | undefined, page = 1) {
+function href(category: Category | undefined, page = 1, search?: { q: string; flavor: string; sort: Sort }) {
   const query = new URLSearchParams()
   if (category) query.set('category', category)
+  if (search?.q) query.set('q', search.q)
+  if (search?.flavor) query.set('flavor', search.flavor)
+  if (search && search.sort !== 'category') query.set('sort', search.sort)
   if (page > 1) query.set('page', String(page))
   return query.size ? `/he/products?${query}` : '/he/products'
 }
 
 export default function Products({ loaderData }: Route.ComponentProps) {
-  const { products, categories, category, total, page, pages } = loaderData
+  const { products, categories, category, total, page, pages, search, flavors } = loaderData
   const { open, dialog } = useProductDialog()
 
   return (
@@ -63,13 +72,14 @@ export default function Products({ loaderData }: Route.ComponentProps) {
           </ul>
         </nav>
       )}
+      <ProductSearch {...search} category={category} flavors={flavors} />
       <p role="status" className="results">
         {total} מוצרים{pages > 1 && ` · עמוד ${page} מתוך ${pages}`}
       </p>
-      {total === 0 && <p>המוצרים יתווספו בקרוב.</p>}
+      {total === 0 && <p>{search.q || search.flavor ? 'לא נמצאו מוצרים מתאימים. נסו מילה אחרת.' : 'המוצרים יתווספו בקרוב.'}</p>}
       <h2 className="sr-only">{category ? CATEGORIES[category] : 'כל המוצרים'}</h2>
       <ProductGrid products={products} onOpen={open} />
-      <Pagination page={page} pages={pages} href={(n) => href(category, n)} />
+      <Pagination page={page} pages={pages} href={(n) => href(category, n, search)} />
       {dialog}
     </>
   )

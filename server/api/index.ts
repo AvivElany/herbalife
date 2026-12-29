@@ -9,6 +9,7 @@ import { AppError } from '../lib/errors.ts'
 import { findSessionUser } from '../services/users.ts'
 import { adminRouter } from './admin.ts'
 import { authRouter, meRouter } from './auth.ts'
+import { customerRouter } from './customer.ts'
 import { oauthRouter } from './oauth.ts'
 import './types.ts'
 
@@ -66,7 +67,7 @@ export function createApiApp() {
   router.use('/api', express.json({ limit: '10kb' }))
   router.get('/api/health', (_req, res) => void res.json({ ok: true }))
   router.use('/api/auth', oauthRouter(), authRouter())
-  router.use('/api/me', meRouter())
+  router.use('/api/me', meRouter(), customerRouter())
   router.use('/api/admin', adminRouter())
   router.use('/api', () => {
     throw new AppError(404, 'לא נמצא')

@@ -20,6 +20,8 @@ export default [
     route('login', 'routes/login.tsx'),
     route('register', 'routes/register.tsx'),
     route('account', 'routes/account.tsx'),
+    route('orders', 'routes/orders.tsx'),
+    route('progress', 'routes/progress.tsx'),
     route('admin/users', 'routes/admin-users.tsx'),
     route('admin/audit', 'routes/admin-audit.tsx'),
   ]),

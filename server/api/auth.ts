@@ -3,6 +3,7 @@ import { rateLimit } from 'express-rate-limit'
 import { z } from 'zod'
 import { getCart, saveCart } from '../services/cart.ts'
 import * as users from '../services/users.ts'
+import { cartItems } from './schemas.ts'
 import { startSession } from './types.ts'
 
 const password = z.string().min(10).max(200)
@@ -13,12 +14,7 @@ const registerBody = z.strictObject({ email, password, firstName: name, lastName
 const loginBody = z.strictObject({ email, password: z.string().min(1).max(200) })
 const profileBody = z.strictObject({ firstName: name, lastName: name, phone: z.string().trim().max(20) })
 const passwordBody = z.strictObject({ currentPassword: z.string().max(200).optional(), newPassword: password })
-const cartBody = z.strictObject({
-  userId: z.string(),
-  items: z
-    .record(z.string().regex(/^[a-f0-9]{24}(\|.{1,60})?$/), z.number().int().min(1).max(99))
-    .refine((items) => Object.keys(items).length <= 100),
-})
+const cartBody = z.strictObject({ userId: z.string(), items: cartItems })
 
 export function authRouter() {
   const router = express.Router()

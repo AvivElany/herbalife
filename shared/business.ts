@@ -13,7 +13,7 @@ export const BUSINESS = {
 
 export const SHIPPING = { fee: 25, freeFrom: 300, businessDays: 4 }
 
-export const LEGAL_UPDATED = '28.12.2026'
+export const LEGAL_UPDATED = '29.12.2026'
 export const TERMS_VERSION = '2026-12-28'
 
 export const orMissing = (value: string, label: string) => value || `[להשלים: ${label}]`

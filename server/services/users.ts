@@ -4,7 +4,9 @@ import { TERMS_VERSION } from '../../shared/business.ts'
 import type { SessionUser } from '../../shared/roles.ts'
 import { AppError } from '../lib/errors.ts'
 import { hashPassword, verifyPassword } from '../lib/password.ts'
+import { Order } from '../models/order.ts'
 import { User, type UserDoc } from '../models/user.ts'
+import { Weight } from '../models/weight.ts'
 import { requireRole } from './access.ts'
 import { recordAudit } from './audit.ts'
 
@@ -106,6 +108,9 @@ export async function removeUser(actor: SessionUser | null, id: string) {
       if (peers.matchedCount <= 1) throw new AppError(409, 'אי אפשר להסיר את המשתמש האחרון בתפקיד הזה')
     }
     await target.deleteOne({ session })
+    // המידע האישי נמחק יחד עם החשבון
+    await Order.deleteMany({ userId: id }, { session })
+    await Weight.deleteMany({ userId: id }, { session })
     await recordAudit(me, 'user.remove', { id, email: target.email }, session)
   })
 }

@@ -1,7 +1,9 @@
 import { useEffect, useRef } from 'react'
 import { data, Outlet, useLocation } from 'react-router'
+import { restockDue } from '../../server/services/orders.ts'
 import { CookieNotice } from '../components/CookieNotice/CookieNotice.tsx'
 import { PageLayout } from '../components/PageLayout/PageLayout.tsx'
+import { RestockBanner } from '../components/RestockBanner/RestockBanner.tsx'
 import { SiteFooter } from '../components/SiteFooter/SiteFooter.tsx'
 import { SiteHeader } from '../components/SiteHeader/SiteHeader.tsx'
 import { SkipLink } from '../components/SkipLink/SkipLink.tsx'
@@ -9,9 +11,12 @@ import { userContext } from '../context.ts'
 import { syncCart } from '../lib/cart.ts'
 import type { Route } from './+types/layout'
 
-export function loader({ params, context }: Route.LoaderArgs) {
+export async function loader({ params, context }: Route.LoaderArgs) {
   if (params.lang !== 'he') throw data(null, { status: 404 })
-  return { user: context.get(userContext) }
+  const user = context.get(userContext)
+  // משתמש שצריך להחליף סיסמה לא מורשה לקרוא הזמנות
+  const restock = user && !user.mustChangePassword ? (await restockDue(user)).length : 0
+  return { user, restock }
 }
 
 export function headers() {
@@ -41,6 +46,7 @@ export default function SiteLayout({ loaderData }: Route.ComponentProps) {
       <SkipLink />
       <SiteHeader user={loaderData.user} />
       <PageLayout ref={main}>
+        {loaderData.restock > 0 && !pathname.endsWith('/orders') && <RestockBanner count={loaderData.restock} />}
         <Outlet />
       </PageLayout>
       <SiteFooter />

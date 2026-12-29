@@ -1,0 +1,23 @@
+@layer components {
+  .weight-tracker { max-width: 46rem; display: grid; gap: 1.25rem; }
+  .weight-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 0.6rem; list-style: none; margin: 0; padding: 0; text-align: center; }
+  .weight-stats li { background: var(--tint); border: 1px solid var(--line); border-radius: 0.8rem; padding: 0.75rem; }
+  .weight-stats strong { display: block; font-size: 1.8rem; color: var(--deep); }
+  .weight-chart { margin: 0; padding: 1rem; background: #fff; border: 1px solid var(--line); border-radius: 1rem; }
+  .weight-chart svg { display: block; width: 100%; direction: ltr; touch-action: pan-y; }
+  .weight-chart text { font-size: 11px; fill: var(--muted); }
+  .weight-chart .grid { stroke: var(--line); }
+  .weight-chart .goal { stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 5 4; }
+  .weight-chart .cursor { stroke: var(--control); }
+  .weight-chart .line { fill: none; stroke: var(--brand); stroke-width: 2; stroke-linejoin: round; }
+  .weight-chart circle { fill: var(--brand); stroke: #fff; stroke-width: 2; }
+  @media (max-width: 48rem) {
+    .weight-chart { padding-inline: 0.5rem; }
+    .weight-chart text { font-size: 14px; }
+  }
+  .weight-forms { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1rem; align-items: start; }
+  .weight-forms section { background: #fff; border: 1px solid var(--line); border-radius: 1rem; padding: 1rem 1.25rem; }
+  .weight-forms h2 { margin: 0 0 0.75rem; font-size: 1.2rem; }
+  .weight-tracker table { width: 100%; border-collapse: collapse; margin-top: 0.5rem; }
+  .weight-tracker th, .weight-tracker td { text-align: start; padding: 0.3rem; border-bottom: 1px solid var(--line); }
+}

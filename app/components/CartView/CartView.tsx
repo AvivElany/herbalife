@@ -1,15 +1,18 @@
 import './CartView.css'
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
-import { SHIPPING, whatsappLink } from '../../../shared/business.ts'
+import { whatsappLink } from '../../../shared/business.ts'
 import { formatPrice, unitPrice, type ProductCardData } from '../../../shared/catalog.ts'
+import { shippingFor } from '../../../shared/orders.ts'
+import { api } from '../../lib/api.ts'
 import { parseCartKey, setQuantity, useCart } from '../../lib/cart.ts'
 import { QuantityPicker } from '../QuantityPicker/QuantityPicker.tsx'
 import { FaRegTrashAlt } from "react-icons/fa";
 
 
-export function CartView({ products }: { products: ProductCardData[] }) {
+export function CartView({ products, canSave }: { products: ProductCardData[]; canSave: boolean }) {
   const cart = useCart()
+  const [saveError, setSaveError] = useState('')
 
   // שורה בסל היא מוצר וטעם. מוצר או טעם שהוסרו מהקטלוג יוצאים גם מהסל
   const lines = Object.entries(cart ?? {}).map(([key, qty]) => {
@@ -33,13 +36,20 @@ export function CartView({ products }: { products: ProductCardData[] }) {
   }
 
   const subtotal = valid.reduce((sum, line) => sum + unitPrice(line.product) * line.qty, 0)
-  const shipping = subtotal > SHIPPING.freeFrom ? 0 : SHIPPING.fee
+  const shipping = shippingFor(subtotal)
   const message = [
     'היי אבישי, אשמח להזמין:',
     ...valid.map((l) => `${l.name} × ${l.qty}`),
     `משלוח: ${formatPrice(shipping)}`,
     `סה"כ: ${formatPrice(subtotal + shipping)}`,
   ].join('\n')
+
+  // ההזמנה נשמרת בהיסטוריה ברגע ששולחים אותה. הקישור לווטסאפ נפתח בלי להמתין
+  function saveOrder() {
+    setSaveError('')
+    const items = Object.fromEntries(valid.map((l) => [l.key, l.qty]))
+    api('/api/me/orders', 'POST', { items }).catch(() => setSaveError('ההזמנה לא נשמרה בהיסטוריה. אפשר לשלוח שוב.'))
+  }
 
   return (
     <div className="cart">
@@ -68,13 +78,27 @@ export function CartView({ products }: { products: ProductCardData[] }) {
       </dl>
       <p>תשלום באתר עדיין לא פעיל. שולחים את ההזמנה לאבישי, והיא חוזרת אליכם להשלמת התשלום והמשלוח.</p>
       {whatsappLink() ? (
-        <a className="button" href={`${whatsappLink()}?text=${encodeURIComponent(message)}`} target="_blank" rel="noreferrer">
+        <a className="button" href={`${whatsappLink()}?text=${encodeURIComponent(message)}`} target="_blank" rel="noreferrer" onClick={canSave ? saveOrder : undefined}>
           שליחת ההזמנה בווטסאפ
         </a>
       ) : (
         <Link className="button" to="/he/contact">
           ליצירת קשר
         </Link>
+      )}
+      {canSave ? (
+        <p>
+          ההזמנה נשמרת ב<Link to="/he/orders">הזמנות שלי</Link>.
+        </p>
+      ) : (
+        <p>
+          <Link to="/he/login">התחברו</Link> כדי לשמור היסטוריית הזמנות ולהזמין שוב בלחיצה.
+        </p>
+      )}
+      {saveError && (
+        <p role="alert" className="error">
+          {saveError}
+        </p>
       )}
     </div>
   )

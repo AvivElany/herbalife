@@ -17,6 +17,10 @@ export interface UserDoc {
   termsAcceptedAt?: Date
   termsVersion?: string
   cart: { key: string; qty: number }[]
+  restockReminders?: boolean
+  /** הסכמה לשמירת נתוני משקל */
+  healthConsentAt?: Date
+  goalWeight?: number
   createdAt: Date
 }
 
@@ -35,6 +39,9 @@ const schema = new mongoose.Schema<UserDoc>(
     termsAcceptedAt: Date,
     termsVersion: String,
     cart: [{ _id: false, key: String, qty: Number }],
+    restockReminders: Boolean,
+    healthConsentAt: Date,
+    goalWeight: Number,
   },
   { timestamps: true },
 )
