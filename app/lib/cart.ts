@@ -4,6 +4,13 @@ import { useSyncExternalStore } from 'react'
 export type Cart = Record<string, number>
 
 export const MAX_QUANTITY = 99
+
+/** מפתח שורה בסל: מזהה מוצר, ואחריו הטעם אם יש */
+export const cartKey = (id: string, flavor?: string) => (flavor ? `${id}|${flavor}` : id)
+export const parseCartKey = (key: string) => {
+  const [id = '', ...rest] = key.split('|')
+  return { id, flavor: rest.join('|') }
+}
 const KEY = 'cart'
 const EVENT = 'cart-change'
 let cachedRaw: string | null = null

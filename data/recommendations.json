@@ -1,0 +1,16 @@
+[
+    {
+        "fullName": {
+            "firstName": "",
+            "lastName": ""
+        },
+        "socialMedia": {
+            "facebook": "",
+            "instagram": "",
+            "linkedin": "",
+            "twitter": ""
+        },
+        "recommendation": "",
+        "image": ""
+    }
+]

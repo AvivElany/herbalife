@@ -13,6 +13,7 @@ export function SiteFooter() {
           links={[
             ['/he/products', 'מוצרים'],
             ['/he/articles', 'כתבות'],
+            ['/he/recommendations', 'המלצות'],
             ['/he/faq', 'שאלות נפוצות'],
             ['/he/contact', 'צור קשר'],
           ]}

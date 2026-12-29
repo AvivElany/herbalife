@@ -1,5 +1,5 @@
 @layer components {
-  .prices { display: flex; flex-wrap: wrap; gap: 0.25rem 0.75rem; align-items: baseline; }
+  .prices { display: flex; flex-direction: column; gap: 0.15rem; }
   .sale { font-size: 1.4rem; font-weight: 700; color: var(--deep); }
-  .list { color: var(--muted); font-size: 0.9rem; }
+  .list, .pending { color: var(--muted); font-size: 0.9rem; }
 }

@@ -9,10 +9,11 @@
     "start": "cross-env NODE_ENV=production node server.js",
     "typecheck": "react-router typegen && tsc",
     "lint": "eslint .",
-    "test": "node --test tests/auth.test.ts tests/import.test.ts",
+    "test": "node --test tests/auth.test.ts tests/import.test.ts tests/content.test.ts",
     "test:ssr": "npm run build && node --test tests/ssr.test.ts",
     "seed": "node --env-file=.env scripts/seed.ts",
-    "import:products": "node --env-file=.env scripts/import-products.ts"
+    "import:products": "node --env-file=.env scripts/import-products.ts",
+    "import:content": "node --env-file=.env scripts/import-content.ts"
   },
   "dependencies": {
     "@fontsource-variable/heebo": "^6.0.0",

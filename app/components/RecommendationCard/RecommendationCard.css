@@ -1,0 +1,8 @@
+@layer components {
+  .recommendation { display: flex; flex-direction: column; margin: 0; }
+  .recommendation blockquote { margin: 0; flex: 1; white-space: pre-line; }
+  .recommendation figcaption { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin-block-start: 0.75rem; }
+  .recommendation figcaption img { width: 3rem; height: 3rem; border-radius: 50%; object-fit: cover; }
+  .recommendation .name { font-weight: 700; margin-inline-end: auto; }
+  .recommendation figcaption a { display: grid; place-items: center; width: 2rem; height: 2rem; }
+}

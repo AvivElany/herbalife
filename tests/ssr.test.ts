@@ -67,14 +67,14 @@ test('pages are rendered on the server, in Hebrew, right to left', async () => {
 test('legal pages and the cancellation link are served from the home page', async () => {
   // בשרת הבדיקות אין מוצרי הדגמה, ולכן מוסיפים אחד
   const db = await mongoose.createConnection(replSet.getUri('ssr')).asPromise()
-  await db.collection('products').insertOne({ name: 'מוצר לבדיקה', category: 'shakes', listPrice: 200, salePrice: 100, isPublished: true, isRecommended: true })
+  await db.collection('products').insertOne({ name: 'מוצר לבדיקה', category: 'shakes', fullPrice: 200, salePrice: 100, isPublished: true, isRecommended: true })
   await db.close()
   const home = await (await page('/he')).text()
   for (const path of ['cancel', 'accessibility', 'privacy', 'terms', 'shipping-returns']) {
     assert.match(home, new RegExp(`href="/he/${path}"`), path)
     assert.equal((await page(`/he/${path}`)).status, 200, path)
   }
-  for (const path of ['products', 'articles', 'faq', 'contact']) assert.equal((await page(`/he/${path}`)).status, 200, path)
+  for (const path of ['products', 'articles', 'recommendations', 'faq', 'contact']) assert.equal((await page(`/he/${path}`)).status, 200, path)
   assert.equal((await page('/he/articles/none')).status, 404)
   assert.equal((await page('/he')).headers.get('x-robots-tag'), 'noindex, nofollow')
 })
@@ -129,4 +129,18 @@ test('recommended products open a dialog, and the cart page renders', async () =
   const cart = await page('/he/cart')
   assert.equal(cart.status, 200)
   assert.match(await cart.text(), /סל הקניות/)
+})
+
+test('the products page shows up to 16 products, with category filter', async () => {
+  const db = await mongoose.createConnection(replSet.getUri('ssr')).asPromise()
+  await db.collection('products').insertMany(
+    Array.from({ length: 17 }, (_, i) => ({ name: `פריט ${i}`, category: 'care', fullPrice: 10, flavors: [], isPublished: true })),
+  )
+  await db.close()
+  const count = async (query: string) => (await (await page(`/he/products${query}`)).text()).match(/class="card-open"/g)?.length
+  assert.equal(await count(''), 16)
+  assert.equal(await count('?page=2'), 2)
+  assert.equal(await count('?page=99'), 2)
+  assert.equal(await count('?category=care&page=2'), 1)
+  assert.match(await (await page('/he/products')).text(), /מחיר יעודכן בהמשך/)
 })

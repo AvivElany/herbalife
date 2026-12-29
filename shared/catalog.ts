@@ -15,19 +15,16 @@ export interface ProductCardData {
   summary: string
   description?: string
   category: Category
-  /** באגורות */
-  listPrice: number
-  salePrice: number
+  /* בשקלים */
+  fullPrice: number
+  salePrice?: number
   image?: string
+  flavors: { name: string; image?: string; isRecommended: boolean }[]
   isSample: boolean
 }
 
-export interface ArticleCardData {
-  slug: string
-  title: string
-  summary: string
-  isSample: boolean
-}
+/** המחיר לתשלום: המוזל אם יש, אחרת המלא */
+export const unitPrice = (p: { fullPrice: number; salePrice?: number }) => p.salePrice ?? p.fullPrice
 
-export const formatPrice = (agorot: number) =>
-  `${(agorot / 100).toLocaleString('he-IL', { maximumFractionDigits: 2 })} ₪`
+export const formatPrice = (shekels: number) =>
+  `${shekels.toLocaleString('he-IL', { maximumFractionDigits: 2 })} ₪`

@@ -7,6 +7,7 @@ const MAIN_LINKS = [
   { to: '/he', label: 'בית' },
   { to: '/he/products', label: 'מוצרים' },
   { to: '/he/articles', label: 'כתבות' },
+  { to: '/he/recommendations', label: 'המלצות' },
   { to: '/he/faq', label: 'שאלות נפוצות' },
   { to: '/he/contact', label: 'צור קשר' },
 ]

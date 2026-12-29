@@ -3,7 +3,7 @@ import type { ProductCardData } from '../../../shared/catalog.ts'
 
 export function ProductImage({ product }: { product: ProductCardData }) {
   return product.image ? (
-    <img src={product.image} alt={product.name} loading="lazy" />
+    <img className="product-image" src={product.image} alt={product.name} loading="lazy" />
   ) : (
     <div className="placeholder" aria-hidden="true">
       תמונה תתווסף

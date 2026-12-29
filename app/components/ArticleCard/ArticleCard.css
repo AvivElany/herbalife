@@ -1,0 +1,6 @@
+@layer components {
+  .article-card img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 0.75rem; }
+  /* הקישור נמתח על כל הכרטיס */
+  .article-card a::after { content: ''; position: absolute; inset: 0; border-radius: 1.25rem; }
+  .article-card .date { font-size: 0.85rem; color: var(--muted); }
+}

@@ -1,4 +1,4 @@
-import { listArticles } from '../../server/services/catalog.ts'
+import { listArticles } from '../../server/services/content.ts'
 import { ArticleCard } from '../components/ArticleCard/ArticleCard.tsx'
 import { CardGrid } from '../components/CardGrid/CardGrid.tsx'
 import type { Route } from './+types/articles'

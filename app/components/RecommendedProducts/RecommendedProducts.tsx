@@ -1,20 +1,23 @@
-import { useState } from 'react'
+import './RecommendedProducts.css'
 import { Link } from 'react-router'
 import type { ProductCardData } from '../../../shared/catalog.ts'
-import { ProductCard } from '../ProductCard/ProductCard.tsx'
-import { ProductDialog } from '../ProductDialog/ProductDialog.tsx'
-import { Rail } from '../Rail/Rail.tsx'
+import { useProductDialog } from '../ProductDialog/useProductDialog.tsx'
+import { ProductGrid } from '../ProductGrid/ProductGrid.tsx'
 
 export function RecommendedProducts({ products }: { products: ProductCardData[] }) {
-  const [selected, setSelected] = useState<ProductCardData | null>(null)
+  const { open, dialog } = useProductDialog()
+  if (products.length === 0) return null
   return (
-    <>
-      <Rail
-        title="מוצרים מומלצים"
-        more={<Link to="/he/products">לכל המוצרים</Link>}
-        items={products.map((p) => ({ key: p.id, node: <ProductCard product={p} onOpen={() => setSelected(p)} /> }))}
-      />
-      {selected && <ProductDialog key={selected.id} product={selected} onClose={() => setSelected(null)} />}
-    </>
+    <section className="recommended" aria-labelledby="recommended-title">
+      <h2 id="recommended-title">מוצרים מומלצים</h2>
+      <p className="intro">לחיצה על מוצר פותחת את הפרטים, הטעמים וההוספה לסל.</p>
+      <ProductGrid products={products} onOpen={open} />
+      <p className="all">
+        <Link to="/he/products" className="button">
+          לכל המוצרים
+        </Link>
+      </p>
+      {dialog}
+    </section>
   )
 }

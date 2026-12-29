@@ -1,23 +1,16 @@
+import mongoose from 'mongoose'
 import { z } from 'zod'
 import { CATEGORIES, type Category } from '../../shared/catalog.ts'
 import { Product } from '../models/catalog.ts'
 
 const text = z.string().nullish().transform((v) => v ?? undefined)
-const price = z.number().int().min(0).nullish()
+// "" במבנה הנתונים פירושו שאין מחיר
+const price = z.preprocess((v) => (v === '' ? undefined : v), z.number().min(0).nullish())
 
-const variant = z.object({
-  sku: z.string().min(1),
+const flavor = z.object({
   name: z.string().min(1),
-  flavor: text,
-  size: text,
   image: text,
-  images: z.array(z.string()),
-  kosherMehadrin: z.boolean(),
-  labelUrl: text,
-  factSheetUrl: text,
-  kosherCertificateUrl: text,
-  sourceUrl: text,
-  notes: text,
+  isRecommended: z.boolean(),
 })
 
 const products = z.array(
@@ -29,18 +22,20 @@ const products = z.array(
     category: z.enum(Object.keys(CATEGORIES) as [Category, ...Category[]]),
     image: text,
     images: z.array(z.string()),
-    variants: z.array(variant).min(1),
+    flavors: z.array(flavor),
     sourceSections: z.array(z.string()),
     sourceCategories: z.array(z.string()),
-    listPrice: price,
+    fullPrice: price,
     salePrice: price,
+    isPublished: z.boolean().default(false),
+    isRecommended: z.boolean().default(false),
   }),
 )
 
 /**
  * מוסיף או מעדכן מוצרים לפי slug.
- * נתוני הקטלוג נדרסים בכל ייבוא. קטגוריה וסימוני פרסום והמלצה נקבעים רק ביצירה, כדי לא לדרוס שינויים ידניים.
- * מחיר מתעדכן רק אם מופיע בקובץ (באגורות).
+ * נתוני הקטלוג נדרסים בכל ייבוא. קטגוריה וסימוני פרסום והמלצה נלקחים מהקובץ רק במוצר חדש, כדי לשמור שינויים ידניים.
+ * מחיר מתעדכן רק אם מופיע בקובץ (בשקלים).
  */
 export async function importProducts(data: unknown) {
   const parsed = products.parse(data)
@@ -48,15 +43,20 @@ export async function importProducts(data: unknown) {
   if (new Set(slugs).size !== slugs.length) throw new Error('Duplicate slug in import file')
 
   await Product.init()
-  const operations = parsed.map(({ slug, category, listPrice, salePrice, ...catalog }) => ({
+  const existing = await Product.find({ slug: mongoose.trusted({ $in: slugs }) }, { slug: 1, flavors: 1 }).lean()
+  const recommended = new Set(
+    existing.flatMap((p) => p.flavors.filter((f) => f.isRecommended).map((f) => `${p.slug}/${f.name}`)),
+  )
+  const operations = parsed.map(({ slug, category, fullPrice, salePrice, flavors, isPublished, isRecommended, ...catalog }) => ({
     slug,
     update: {
       $set: {
         ...catalog,
-        ...(listPrice != null && { listPrice }),
+        flavors: flavors.map((f) => ({ ...f, isRecommended: f.isRecommended || recommended.has(`${slug}/${f.name}`) })),
+        ...(fullPrice != null && { fullPrice }),
         ...(salePrice != null && { salePrice }),
       },
-      $setOnInsert: { category, isPublished: false, isRecommended: false, isSample: false },
+      $setOnInsert: { category, isPublished, isRecommended, isSample: false },
     },
   }))
   // הכל נבדק לפני הכתיבה הראשונה

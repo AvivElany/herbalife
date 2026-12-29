@@ -2,8 +2,8 @@ import './CartView.css'
 import { useEffect } from 'react'
 import { Link } from 'react-router'
 import { SHIPPING, whatsappLink } from '../../../shared/business.ts'
-import { formatPrice, type ProductCardData } from '../../../shared/catalog.ts'
-import { setQuantity, useCart } from '../../lib/cart.ts'
+import { formatPrice, unitPrice, type ProductCardData } from '../../../shared/catalog.ts'
+import { parseCartKey, setQuantity, useCart } from '../../lib/cart.ts'
 import { QuantityPicker } from '../QuantityPicker/QuantityPicker.tsx'
 import { FaRegTrashAlt } from "react-icons/fa";
 
@@ -11,14 +11,20 @@ import { FaRegTrashAlt } from "react-icons/fa";
 export function CartView({ products }: { products: ProductCardData[] }) {
   const cart = useCart()
 
-  // מוצר שהוסר מהקטלוג יוצא גם מהסל
+  // שורה בסל היא מוצר וטעם. מוצר או טעם שהוסרו מהקטלוג יוצאים גם מהסל
+  const lines = Object.entries(cart ?? {}).map(([key, qty]) => {
+    const { id, flavor } = parseCartKey(key)
+    const product = products.find((p) => p.id === id && (!flavor || p.flavors.some((f) => f.name === flavor)))
+    return { key, qty, product, name: product && (flavor ? `${product.name} (${flavor})` : product.name) }
+  })
+  const stale = lines.filter((l) => !l.product).map((l) => l.key).join('\n')
   useEffect(() => {
-    for (const id of Object.keys(cart ?? {})) if (!products.some((p) => p.id === id)) setQuantity(id, 0)
-  }, [cart, products])
+    if (stale) for (const key of stale.split('\n')) setQuantity(key, 0)
+  }, [stale])
 
   if (!cart) return <p>טוען את הסל...</p>
-  const lines = products.filter((p) => cart[p.id]).map((p) => ({ product: p, qty: cart[p.id]! }))
-  if (lines.length === 0) {
+  const valid = lines.flatMap((l) => (l.product ? [{ ...l, product: l.product }] : []))
+  if (valid.length === 0) {
     return (
       <p>
         הסל ריק. <Link to="/he/products">לכל המוצרים</Link>
@@ -26,11 +32,11 @@ export function CartView({ products }: { products: ProductCardData[] }) {
     )
   }
 
-  const subtotal = lines.reduce((sum, line) => sum + line.product.salePrice * line.qty, 0)
-  const shipping = subtotal > SHIPPING.freeFrom * 100 ? 0 : SHIPPING.fee * 100
+  const subtotal = valid.reduce((sum, line) => sum + unitPrice(line.product) * line.qty, 0)
+  const shipping = subtotal > SHIPPING.freeFrom ? 0 : SHIPPING.fee
   const message = [
     'היי אבישי, אשמח להזמין:',
-    ...lines.map((l) => `${l.product.name} × ${l.qty}`),
+    ...valid.map((l) => `${l.name} × ${l.qty}`),
     `משלוח: ${formatPrice(shipping)}`,
     `סה"כ: ${formatPrice(subtotal + shipping)}`,
   ].join('\n')
@@ -38,16 +44,16 @@ export function CartView({ products }: { products: ProductCardData[] }) {
   return (
     <div className="cart">
       <ul className="cart-lines">
-        {lines.map(({ product, qty }) => (
-          <li key={product.id}>
+        {valid.map(({ key, name, product, qty }) => (
+          <li key={key}>
             <div>
-              <strong>{product.name}</strong>
-              <span>{formatPrice(product.salePrice)} ליחידה</span>
+              <strong>{name}</strong>
+              <span>{formatPrice(unitPrice(product))} ליחידה</span>
             </div>
-            <QuantityPicker value={qty} onChange={(n) => setQuantity(product.id, n)} label={`כמות: ${product.name}`} />
-            <span>{formatPrice(product.salePrice * qty)}</span>
-            <button type="button" className="link" onClick={() => setQuantity(product.id, 0)}>
-              <FaRegTrashAlt /> <span className="sr-only"> של {product.name}</span>
+            <QuantityPicker value={qty} onChange={(n) => setQuantity(key, n)} label={`כמות: ${name}`} />
+            <span>{formatPrice(unitPrice(product) * qty)}</span>
+            <button type="button" className="link" onClick={() => setQuantity(key, 0)}>
+              <FaRegTrashAlt /> <span className="sr-only">הסרת {name}</span>
             </button>
           </li>
         ))}

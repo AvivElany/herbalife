@@ -1,0 +1,911 @@
+[
+  {
+    "name": "פורמולה 1 – אבקת משקה",
+    "slug": "formula1-shake",
+    "summary": "אבקה להכנת שייק תחליף ארוחה על בסיס חלבון סויה, נטולת לקטוז, במגוון טעמים.",
+    "description": "אבקה להכנת שייק תחליף ארוחה על בסיס חלבון סויה, נטולת לקטוז, במגוון טעמים. ההרכב משתנה בין הטעמים: בוניל הכשר למהדרין 9 ג' חלבון ו-18 ויטמינים ומינרלים למנת אבקה, במלון 19 ויטמינים ומינרלים, ובטעמים מהדור החדש 25 ומצוין שהם ללא גלוטן.",
+    "category": "shakes",
+    "fullPrice": 262,
+    "salePrice": 184,
+    "sourceSections": [
+      "תזונה נכונה ופיקוח המשקל"
+    ],
+    "sourceCategories": [
+      "אורך חיים בריא",
+      "כשר למהדרין",
+      "מוצרים חדשים"
+    ],
+    "image": "https://herbalife.co.il/wp-content/uploads/2018/10/F1_Vanilla_Kosher_01-1.jpg",
+    "images": [
+      "https://herbalife.co.il/wp-content/uploads/2018/10/F1_Vanilla_Kosher_01-1.jpg",
+      "https://herbalife.co.il/wp-content/uploads/2018/10/F1_Vanilla_Kosher_02-1.jpg",
+      "https://herbalife.co.il/wp-content/uploads/2018/06/F1_Chocolate_01.jpg",
+      "https://herbalife.co.il/wp-content/uploads/2018/06/F1_Chocolate_02.jpg",
+      "https://herbalife.co.il/wp-content/uploads/2023/02/Formula-1-chokolade-cream.jpg",
+      "https://herbalife.co.il/wp-content/uploads/2023/02/F1_Chocolate_2_800x800.jpg",
+      "https://herbalife.co.il/wp-content/uploads/2023/02/4468_IL_F1-Smooth-Chocolate_1800x1800.jpg",
+      "https://herbalife.co.il/wp-content/uploads/2016/06/F1_Melon_01-1.jpg",
+      "https://herbalife.co.il/wp-content/uploads/2016/06/F1_Melon_800x800_.jpg",
+      "https://herbalife.co.il/wp-content/uploads/2016/06/F1_Melon_03.jpg",
+      "https://herbalife.co.il/wp-content/uploads/2025/07/summer-berries-shake_02.jpg",
+      "https://herbalife.co.il/wp-content/uploads/2025/07/summer-berries-shake_01.jpg",
+      "https://herbalife.co.il/wp-content/uploads/2025/07/summer-berries-shake_03.jpg",
+      "https://herbalife.co.il/wp-content/uploads/2025/08/Cafe-Latte-2-1.jpg",
+      "https://herbalife.co.il/wp-content/uploads/2025/08/Cafe-Latte-1-1.jpg",
+      "https://herbalife.co.il/wp-content/uploads/2025/08/Cafe-Latte-Packshot-Angle-2.jpg",
+      "https://herbalife.co.il/wp-content/uploads/2025/09/chocolate-cookies_03.jpg",
+      "https://herbalife.co.il/wp-content/uploads/2025/09/Chocolate-Cookies-Packshot-Angle.jpg",
+      "https://herbalife.co.il/wp-content/uploads/2025/09/chocolate-cookies_02-1.jpg",
+      "https://herbalife.co.il/wp-content/uploads/2016/07/Banana-Cream-Image-1000px_02.jpg",
+      "https://herbalife.co.il/wp-content/uploads/2016/07/Banana-Cream-Image-1000px_01.jpg",
+      "https://herbalife.co.il/wp-content/uploads/2016/07/Banana-Cream-Packshot-1000px.jpg",
+      "https://herbalife.co.il/wp-content/uploads/2025/04/pp-f1-bc-emeae.jpg",
+      "https://herbalife.co.il/wp-content/uploads/2016/07/pp-f1-bc-emea.jpg"
+    ],
+    "flavors": [
+      {
+        "name": "קרם שוקולד",
+        "image": "https://herbalife.co.il/wp-content/uploads/2018/06/F1_Chocolate_01.jpg",
+        "isRecommended": false
+      },
+      {
+        "name": "פירות יער",
+        "image": "https://herbalife.co.il/wp-content/uploads/2025/07/summer-berries-shake_02.jpg",
+        "isRecommended": false
+      },
+      {
+        "name": "קרם בננה",
+        "image": "https://herbalife.co.il/wp-content/uploads/2016/07/Banana-Cream-Image-1000px_02.jpg",
+        "isRecommended": false
+      },
+      {
+        "name": "וניל כשר למהדרין",
+        "image": "https://herbalife.co.il/wp-content/uploads/2018/10/F1_Vanilla_Kosher_01-1.jpg",
+        "isRecommended": false
+      },
+      {
+        "name": "קפה לאטה",
+        "image": "https://herbalife.co.il/wp-content/uploads/2025/08/Cafe-Latte-2-1.jpg",
+        "isRecommended": false
+      },
+      {
+        "name": "מלון",
+        "image": "https://herbalife.co.il/wp-content/uploads/2016/06/F1_Melon_01-1.jpg",
+        "isRecommended": false
+      },
+      {
+        "name": "קרם עוגיות",
+        "image": "https://herbalife.co.il/wp-content/uploads/2025/09/chocolate-cookies_03.jpg",
+        "isRecommended": false
+      }
+    ],
+    "isRecommended": true,
+    "isPublished": true,
+    "isSample": false
+  },
+  {
+    "name": "אבקה על בסיס חלבון (PDM)",
+    "slug": "pdm",
+    "summary": "אבקה בטעם וניל להעשרת התזונה בחלבון: 15 ג' חלבון, 108 קלוריות ו-21 ויטמינים ומינרלים למנה (26 ג').",
+    "description": "אבקה בטעם וניל להעשרת התזונה בחלבון: 15 ג' חלבון, 108 קלוריות ו-21 ויטמינים ומינרלים למנה (26 ג'). ללא סוכר. אפשר לשתות עם מים או להוסיף לשייק.",
+    "category": "shakes",
+    "fullPrice": 314,
+    "salePrice": 220,
+    "sourceSections": [
+      "תזונה נכונה ופיקוח המשקל"
+    ],
+    "sourceCategories": [
+      "שמירה על המשקל"
+    ],
+    "image": "https://herbalife.co.il/wp-content/uploads/2016/06/vanilla.jpg",
+    "images": [
+      "https://herbalife.co.il/wp-content/uploads/2016/06/vanilla.jpg"
+    ],
+    "flavors": [
+      {
+        "name": "וניל",
+        "image": "https://herbalife.co.il/wp-content/uploads/2016/06/vanilla.jpg",
+        "isRecommended": false
+      }
+    ],
+    "isRecommended": true,
+    "isPublished": true,
+    "isSample": false
+  },
+  {
+    "name": "פרומקס Rebuild Strength",
+    "slug": "pro-max",
+    "summary": "אבקה למשקה התאוששות אחרי אימון: 25 ג' חלבון מי גבינה וקזאין, 18 ג' פחמימות ו-190 קלוריות למנה.",
+    "description": "אבקה למשקה התאוששות אחרי אימון: 25 ג' חלבון מי גבינה וקזאין, 18 ג' פחמימות ו-190 קלוריות למנה. מאושר Informed Sport.",
+    "category": "supplements",
+    "fullPrice": 336,
+    "salePrice": 236,
+    "sourceSections": [
+      "מוצרי תזונת ספורט, אנרגיה וכושר"
+    ],
+    "sourceCategories": [
+      "תזונת ספורט"
+    ],
+    "image": "https://herbalife.co.il/wp-content/uploads/2018/12/H24Rebuild-StrengthPouch-2.jpg",
+    "images": [
+      "https://herbalife.co.il/wp-content/uploads/2018/12/H24Rebuild-StrengthPouch-2.jpg",
+      "https://herbalife.co.il/wp-content/uploads/2018/12/H24-Rebuild-Strength-Pouch800X800.jpg",
+      "https://herbalife.co.il/wp-content/uploads/2018/12/Rebuild-and-Strength-800x800-1.jpg",
+      "https://herbalife.co.il/wp-content/uploads/2018/12/Rebuild-and-Strength-Back-800x800-1.jpg"
+    ],
+    "flavors": [
+      {
+        "name": "שוקולד",
+        "image": "https://herbalife.co.il/wp-content/uploads/2018/12/H24Rebuild-StrengthPouch-2.jpg",
+        "isRecommended": false
+      }
+    ],
+    "isRecommended": false,
+    "isPublished": true,
+    "isSample": false
+  },
+  {
+    "name": "אבקת חלבון מי גבינה",
+    "slug": "protein-powder",
+    "summary": "אבקת חלבון סויה ומי גבינה להוספה לשייקים ולתבשילים: 5 ג' חלבון ו-23 קלוריות למנה (6 ג').",
+    "description": "אבקת חלבון סויה ומי גבינה להוספה לשייקים ולתבשילים: 5 ג' חלבון ו-23 קלוריות למנה (6 ג').",
+    "category": "supplements",
+    "fullPrice": 206,
+    "salePrice": 145,
+    "sourceSections": [
+      "תזונה נכונה ופיקוח המשקל"
+    ],
+    "sourceCategories": [
+      "שמירה על המשקל"
+    ],
+    "image": "https://herbalife.co.il/wp-content/uploads/2018/10/Protein-Powder.jpg",
+    "images": [
+      "https://herbalife.co.il/wp-content/uploads/2018/10/Protein-Powder.jpg",
+      "https://herbalife.co.il/wp-content/uploads/2020/01/ProteinPowder_800x800_.jpg"
+    ],
+    "flavors": [],
+    "isRecommended": false,
+    "isPublished": true,
+    "isSample": false
+  },
+  {
+    "name": "משקה שיבולת שועל – תפוחים",
+    "slug": "oat_apple_drink-1",
+    "summary": "אבקת סיבים מסיסים ובלתי מסיסים ממקורות צמחיים בטעם תפוח, 5 ג' סיבים למנה, ללא סוכר.",
+    "description": "אבקת סיבים מסיסים ובלתי מסיסים ממקורות צמחיים בטעם תפוח, 5 ג' סיבים למנה, ללא סוכר. יש להעלות את הכמות בהדרגה ולשתות הרבה מים.",
+    "category": "supplements",
+    "fullPrice": 176,
+    "salePrice": 124,
+    "sourceSections": [
+      "תזונה יעודית"
+    ],
+    "sourceCategories": [
+      "כשר למהדרין",
+      "מוצרי תזונה ייעודיים"
+    ],
+    "image": "https://herbalife.co.il/wp-content/uploads/2018/10/pouder.jpg",
+    "images": [
+      "https://herbalife.co.il/wp-content/uploads/2018/10/pouder.jpg",
+      "https://herbalife.co.il/wp-content/uploads/2018/10/Oat-Fiber_02.jpg",
+      "https://herbalife.co.il/wp-content/uploads/2018/10/Oat-Fiber_03.jpg",
+      "https://herbalife.co.il/wp-content/uploads/2018/10/Oat-Fiber_04.jpg"
+    ],
+    "flavors": [
+      {
+        "name": "תפוח",
+        "image": "https://herbalife.co.il/wp-content/uploads/2018/10/pouder.jpg",
+        "isRecommended": false
+      }
+    ],
+    "isRecommended": false,
+    "isPublished": true,
+    "isSample": false
+  },
+  {
+    "name": "חטיף F-1 EXPRESS",
+    "slug": "formula1express-chocolate",
+    "summary": "חטיף תחליף ארוחה עם 13 ג' חלבון, סיבים ו-26 ויטמינים ומינרלים.",
+    "description": "חטיף תחליף ארוחה עם 13 ג' חלבון, סיבים ו-26 ויטמינים ומינרלים. מתאים לצמחונים.",
+    "category": "supplements",
+    "fullPrice": 132,
+    "salePrice": 93,
+    "sourceSections": [
+      "תזונה נכונה ופיקוח המשקל",
+      "מוצרי תזונת ספורט, אנרגיה וכושר"
+    ],
+    "sourceCategories": [
+      "אורך חיים בריא",
+      "מוצרים חדשים",
+      "תזונת ספורט"
+    ],
+    "image": "https://herbalife.co.il/wp-content/uploads/2026/07/F1_ExpressBar_DarkChoc_Photography_FlatLay2-scaled.jpg",
+    "images": [
+      "https://herbalife.co.il/wp-content/uploads/2026/07/F1_ExpressBar_DarkChoc_Photography_FlatLay2-scaled.jpg",
+      "https://herbalife.co.il/wp-content/uploads/2026/07/4472-IL-F1-Express-Dark-Chocolate-Packshot.jpg"
+    ],
+    "flavors": [
+      {
+        "name": "שוקולד",
+        "image": "https://herbalife.co.il/wp-content/uploads/2026/07/F1_ExpressBar_DarkChoc_Photography_FlatLay2-scaled.jpg",
+        "isRecommended": false
+      },
+      {
+        "name": "פירות יער ויוגורט",
+        "image": "",
+        "isRecommended": false
+      }
+    ],
+    "isRecommended": false,
+    "isPublished": true,
+    "isSample": false
+  },
+  {
+    "name": "משקה נמס צמחי 100 גרם",
+    "slug": "herbal-instant-tea-100g",
+    "summary": "אבקה למשקה תה שחור וירוק עם תמציות צמחים, להגשה חמה או קרה.",
+    "description": "אבקה למשקה תה שחור וירוק עם תמציות צמחים, להגשה חמה או קרה. דל קלוריות ומכיל קפאין.",
+    "category": "supplements",
+    "fullPrice": 342,
+    "salePrice": 240,
+    "sourceSections": [
+      "תזונה נכונה ופיקוח המשקל"
+    ],
+    "sourceCategories": [
+      "כשר למהדרין",
+      "שמירה על המשקל"
+    ],
+    "image": "https://herbalife.co.il/wp-content/uploads/2018/10/Natural-Tea-50100_1800-px.jpg",
+    "images": [
+      "https://herbalife.co.il/wp-content/uploads/2018/10/Natural-Tea-50100_1800-px.jpg"
+    ],
+    "flavors": [
+      {
+        "name": "רגיל",
+        "image": "https://herbalife.co.il/wp-content/uploads/2018/10/Natural-Tea-50100_1800-px.jpg",
+        "isRecommended": false
+      }
+    ],
+    "isRecommended": false,
+    "isPublished": true,
+    "isSample": false
+  },
+  {
+    "name": "משקה נמס צמחי 50 גרם",
+    "slug": "herbal-instant-tea",
+    "summary": "אבקה למשקה תה שחור וירוק עם תמציות צמחים, להגשה חמה או קרה.",
+    "description": "אבקה למשקה תה שחור וירוק עם תמציות צמחים, להגשה חמה או קרה. דל קלוריות ומכיל קפאין. זמין בכמה טעמים.",
+    "category": "supplements",
+    "fullPrice": 184,
+    "salePrice": 129,
+    "sourceSections": [
+      "תזונה נכונה ופיקוח המשקל"
+    ],
+    "sourceCategories": [
+      "כשר למהדרין",
+      "שמירה על המשקל"
+    ],
+    "image": "https://herbalife.co.il/wp-content/uploads/2018/10/Natural-Tea-50100_1800-px.jpg",
+    "images": [
+      "https://herbalife.co.il/wp-content/uploads/2018/10/hl-tea-lemon-3-1.jpg",
+      "https://herbalife.co.il/wp-content/uploads/2024/06/Tea-new-2024_1.jpg",
+      "https://herbalife.co.il/wp-content/uploads/2024/06/Tea-new-2024_2.jpg",
+      "https://herbalife.co.il/wp-content/uploads/2018/10/Natural-Tea-50100_1800-px.jpg",
+      "https://herbalife.co.il/wp-content/uploads/2018/10/shutterstock_2210823899.jpg",
+      "https://herbalife.co.il/wp-content/uploads/2018/10/Herbalife_Peach-Tea.jpg",
+      "https://herbalife.co.il/wp-content/uploads/2018/10/MG_7923-2.jpg",
+      "https://herbalife.co.il/wp-content/uploads/2024/08/Tea-Raspberry-1800-px_1.jpg",
+      "https://herbalife.co.il/wp-content/uploads/2024/08/182K_IL_TEA_Raspberry_2B.jpg"
+    ],
+    "flavors": [
+      {
+        "name": "רגיל",
+        "image": "https://herbalife.co.il/wp-content/uploads/2018/10/Natural-Tea-50100_1800-px.jpg",
+        "isRecommended": false
+      },
+      {
+        "name": "לימון",
+        "image": "https://herbalife.co.il/wp-content/uploads/2018/10/hl-tea-lemon-3-1.jpg",
+        "isRecommended": false
+      },
+      {
+        "name": "פטל",
+        "image": "https://herbalife.co.il/wp-content/uploads/2024/08/Tea-Raspberry-1800-px_1.jpg",
+        "isRecommended": false
+      },
+      {
+        "name": "אפרסק",
+        "image": "https://herbalife.co.il/wp-content/uploads/2018/10/Herbalife_Peach-Tea.jpg",
+        "isRecommended": false
+      }
+    ],
+    "isRecommended": false,
+    "isPublished": true,
+    "isSample": false
+  },
+  {
+    "name": "תרמוקומפליט",
+    "slug": "termo-complete",
+    "summary": "טבליות עם קפאין ממקורות טבעיים (84 מ\"ג לטבלייה) וויטמין C.",
+    "description": "טבליות עם קפאין ממקורות טבעיים (84 מ\"ג לטבלייה) וויטמין C. יש להתחשב בצריכת הקפאין היומית, בפרט בהריון ובהנקה.",
+    "category": "tablets",
+    "fullPrice": 370,
+    "salePrice": 259,
+    "sourceSections": [
+      "תזונה נכונה ופיקוח המשקל"
+    ],
+    "sourceCategories": [
+      "שמירה על המשקל"
+    ],
+    "image": "https://herbalife.co.il/wp-content/uploads/2018/10/Thermo_Complete_800x800_.jpg",
+    "images": [
+      "https://herbalife.co.il/wp-content/uploads/2018/10/Thermo_Complete_800x800_.jpg"
+    ],
+    "flavors": [],
+    "isRecommended": false,
+    "isPublished": true,
+    "isSample": false
+  },
+  {
+    "name": "חטיפי חלבונים (14 יחידות בקופסה)",
+    "slug": "protein-bars",
+    "summary": "חטיף ביניים עם 10 ג' חלבון ו-142 קלוריות, בשני טעמים.",
+    "description": "חטיף ביניים עם 10 ג' חלבון ו-142 קלוריות, בשני טעמים.",
+    "category": "supplements",
+    "fullPrice": 165,
+    "salePrice": 116,
+    "sourceSections": [
+      "תזונה נכונה ופיקוח המשקל"
+    ],
+    "sourceCategories": [
+      "שמירה על המשקל"
+    ],
+    "image": "https://herbalife.co.il/wp-content/uploads/2018/10/Protein-Bars_Almonds_01-1.jpg",
+    "images": [
+      "https://herbalife.co.il/wp-content/uploads/2018/10/Protein-Bars_Almonds_01-1.jpg",
+      "https://herbalife.co.il/wp-content/uploads/2018/10/Protein-Bars_Almonds_02-1.jpg",
+      "https://herbalife.co.il/wp-content/uploads/2018/10/Protein-bars_Citrus_01-1.jpg",
+      "https://herbalife.co.il/wp-content/uploads/2018/10/Protein-bars_Citrus_02-1.jpg"
+    ],
+    "flavors": [
+      {
+        "name": "וניל שקדים",
+        "image": "https://herbalife.co.il/wp-content/uploads/2018/10/Protein-Bars_Almonds_01-1.jpg",
+        "isRecommended": false
+      },
+      {
+        "name": "לימון",
+        "image": "https://herbalife.co.il/wp-content/uploads/2018/10/Protein-bars_Citrus_01-1.jpg",
+        "isRecommended": false
+      }
+    ],
+    "isRecommended": false,
+    "isPublished": true,
+    "isSample": false
+  },
+  {
+    "name": "פרוטאין צ’יפס בטעם ברביקיו",
+    "slug": "baked_protein_snacks",
+    "summary": "חטיף מלוח, אפוי ופריך על בסיס חלבון אפונה.",
+    "description": "חטיף מלוח, אפוי ופריך על בסיס חלבון אפונה. נטול גלוטן ומתאים לטבעונים.",
+    "category": "supplements",
+    "fullPrice": 130,
+    "salePrice": 91,
+    "sourceSections": [
+      "תזונה נכונה ופיקוח המשקל",
+      "תזונה יעודית",
+      "מוצרי תזונת ספורט, אנרגיה וכושר"
+    ],
+    "sourceCategories": [
+      "אורך חיים בריא",
+      "מוצרי תזונה ייעודיים",
+      "שמירה על המשקל",
+      "תזונת ספורט"
+    ],
+    "image": "https://herbalife.co.il/wp-content/uploads/2024/07/141K_IL_Protein-Chips_BBQ_1800x1800.jpg",
+    "images": [
+      "https://herbalife.co.il/wp-content/uploads/2024/07/141K_IL_Protein-Chips_BBQ_1800x1800.jpg",
+      "https://herbalife.co.il/wp-content/uploads/2024/07/Herbalife-Chips-2189-scaled.jpg"
+    ],
+    "flavors": [],
+    "isRecommended": false,
+    "isPublished": true,
+    "isSample": false
+  },
+  {
+    "name": "חטיף חלבון H24",
+    "slug": "h24-achieve-bar",
+    "summary": "חטיף חלבון לספורטאים (60 ג') עם 21 ג' חלבון, מתאים לצמחונים ומאושר Informed Sport.",
+    "description": "חטיף חלבון לספורטאים (60 ג') עם 21 ג' חלבון, מתאים לצמחונים ומאושר Informed Sport. שוקולד מריר: 210 קלוריות ו-1.1 ג' סוכר. בצק עוגיות: 204 קלוריות ו-1.9 ג' סוכר.",
+    "category": "supplements",
+    "fullPrice": 117,
+    "salePrice": 82,
+    "sourceSections": [
+      "תזונה נכונה ופיקוח המשקל",
+      "תזונה יעודית",
+      "מוצרי תזונת ספורט, אנרגיה וכושר"
+    ],
+    "sourceCategories": [
+      "אורך חיים בריא",
+      "מוצרי תזונה ייעודיים",
+      "שמירה על המשקל",
+      "תזונת ספורט",
+      "מוצרים חדשים"
+    ],
+    "image": "https://herbalife.co.il/wp-content/uploads/2018/12/150K_H24_Achieve_ProteinBars_DarkChoc_800px.jpg",
+    "images": [
+      "https://herbalife.co.il/wp-content/uploads/2018/12/achieve-h24-prod-4.jpg",
+      "https://herbalife.co.il/wp-content/uploads/2018/12/150K_H24_Achieve_ProteinBars_DarkChoc_800px.jpg",
+      "https://herbalife.co.il/wp-content/uploads/2024/08/Product-1.png",
+      "https://herbalife.co.il/wp-content/uploads/2026/04/1800_1800_2.jpg",
+      "https://herbalife.co.il/wp-content/uploads/2026/04/1800_1800.jpg",
+      "https://herbalife.co.il/wp-content/uploads/2026/04/H24-Achieve-Bar-Chocolate-Chip-Cookie-Dough-1800x1800-2.jpg"
+    ],
+    "flavors": [
+      {
+        "name": "שוקולד מריר",
+        "image": "https://herbalife.co.il/wp-content/uploads/2018/12/150K_H24_Achieve_ProteinBars_DarkChoc_800px.jpg",
+        "isRecommended": false
+      },
+      {
+        "name": "בצק עוגיות",
+        "image": "https://herbalife.co.il/wp-content/uploads/2026/04/H24-Achieve-Bar-Chocolate-Chip-Cookie-Dough-1800x1800-2.jpg",
+        "isRecommended": false
+      }
+    ],
+    "isRecommended": true,
+    "isPublished": true,
+    "isSample": false
+  },
+  {
+    "name": "הרבלייפליין MAX",
+    "slug": "herbalifeline-max",
+    "summary": "כמוסות שמן דגים אומגה 3: בכל כמוסה 250 מ\"ג DHA ו-375 מ\"ג EPA, עם שמני טימין ומנטה.",
+    "description": "כמוסות שמן דגים אומגה 3: בכל כמוסה 250 מ\"ג DHA ו-375 מ\"ג EPA, עם שמני טימין ומנטה.",
+    "category": "supplements",
+    "fullPrice": 170,
+    "salePrice": 119,
+    "sourceSections": [
+      "תזונה יעודית"
+    ],
+    "sourceCategories": [
+      "כשר למהדרין",
+      "מוצרי תזונה ייעודיים"
+    ],
+    "image": "https://herbalife.co.il/wp-content/uploads/2018/10/Herbalifline-Max_002.jpg",
+    "images": [
+      "https://herbalife.co.il/wp-content/uploads/2018/10/Herbalifline-Max_002.jpg",
+      "https://herbalife.co.il/wp-content/uploads/2018/10/0043_Herbalifline-Max_1300x1300_002.jpg"
+    ],
+    "flavors": [],
+    "isRecommended": false,
+    "isPublished": true,
+    "isSample": false
+  },
+  {
+    "name": "שיזנדרה פלוס",
+    "slug": "schizandra-plus",
+    "summary": "טבליות עם תמצית גרגרי שיזנדרה, ויטמינים C ו-E וסלניום.",
+    "description": "טבליות עם תמצית גרגרי שיזנדרה, ויטמינים C ו-E וסלניום.",
+    "category": "tablets",
+    "fullPrice": 174,
+    "salePrice": 122,
+    "sourceSections": [
+      "תזונה יעודית"
+    ],
+    "sourceCategories": [
+      "מוצרי תזונה ייעודיים"
+    ],
+    "image": "https://herbalife.co.il/wp-content/uploads/2018/10/Shizandra-Plus_02.jpg",
+    "images": [
+      "https://herbalife.co.il/wp-content/uploads/2018/10/Shizandra-Plus_02.jpg",
+      "https://herbalife.co.il/wp-content/uploads/2018/10/ShizandraPlus_800x800_.jpg"
+    ],
+    "flavors": [],
+    "isRecommended": false,
+    "isPublished": true,
+    "isSample": false
+  },
+  {
+    "name": "פורמולה 2 מולטיוויטמין לנשים",
+    "slug": "formula2-womans-multivitamin",
+    "summary": "טבליות מולטי-ויטמין ומינרלים בהרכב לנשים, עם יותר ברזל, סידן, חומצה פולית וויטמין K.",
+    "description": "טבליות מולטי-ויטמין ומינרלים בהרכב לנשים, עם יותר ברזל, סידן, חומצה פולית וויטמין K. טבלייה אחת או שתיים ביום, לפי מספר השייקים.",
+    "category": "tablets",
+    "fullPrice": 141,
+    "salePrice": 99,
+    "sourceSections": [
+      "תזונה יעודית"
+    ],
+    "sourceCategories": [
+      "כשר למהדרין",
+      "מוצרי תזונה ייעודיים",
+      "מוצרים חדשים"
+    ],
+    "image": "https://herbalife.co.il/wp-content/uploads/2024/12/Womens-Choice-Dietary-Supplement-Bottle-SQ.jpg",
+    "images": [
+      "https://herbalife.co.il/wp-content/uploads/2024/12/Womens-Choice-Dietary-Supplement-Bottle-SQ.jpg",
+      "https://herbalife.co.il/wp-content/uploads/2024/11/2038_IL_Formula2-WOMAN_780x.jpg",
+      "https://herbalife.co.il/wp-content/uploads/2024/12/Womans-Choice-Supplement-Bottle-on-Marble-Surface-SQ.jpg",
+      "https://herbalife.co.il/wp-content/uploads/2024/11/IMG_0789-2-HEB_1800-1.jpg"
+    ],
+    "flavors": [],
+    "isRecommended": false,
+    "isPublished": true,
+    "isSample": false
+  },
+  {
+    "name": "פורמולה 2 מולטיוויטמין לגברים",
+    "slug": "formula2-mens-multivitamin",
+    "summary": "טבליות מולטי-ויטמין ומינרלים בהרכב לגברים.",
+    "description": "טבליות מולטי-ויטמין ומינרלים בהרכב לגברים. טבלייה אחת או שתיים ביום, לפי מספר השייקים.",
+    "category": "tablets",
+    "fullPrice": 141,
+    "salePrice": 99,
+    "sourceSections": [
+      "תזונה יעודית"
+    ],
+    "sourceCategories": [
+      "כשר למהדרין",
+      "מוצרי תזונה ייעודיים",
+      "מוצרים חדשים"
+    ],
+    "image": "https://herbalife.co.il/wp-content/uploads/2024/12/Male-Factor-Plus-bottle-and-tablets-SQ.jpg",
+    "images": [
+      "https://herbalife.co.il/wp-content/uploads/2024/12/Male-Factor-Plus-bottle-and-tablets-SQ.jpg",
+      "https://herbalife.co.il/wp-content/uploads/2024/11/1745_IL_Formula2_MEN_780x.jpg",
+      "https://herbalife.co.il/wp-content/uploads/2024/12/Male-Factor-with-Fenugreek-Extract-SQ.jpg",
+      "https://herbalife.co.il/wp-content/uploads/2024/11/IMG_0789-2-HEB_1800-1.jpg"
+    ],
+    "flavors": [],
+    "isRecommended": false,
+    "isPublished": true,
+    "isSample": false
+  },
+  {
+    "name": "תרכיז אלוורה צמחי 473 מ\"ל",
+    "slug": "aloe-concentrate",
+    "summary": "רכז להכנת משקה אלוורה (40% מיץ אלוורה) בטעם טבעי או מנגו.",
+    "description": "רכז להכנת משקה אלוורה (40% מיץ אלוורה) בטעם טבעי או מנגו.",
+    "category": "supplements",
+    "fullPrice": 231,
+    "salePrice": 162,
+    "sourceSections": [
+      "תזונה נכונה ופיקוח המשקל",
+      "תזונה יעודית"
+    ],
+    "sourceCategories": [
+      "כשר למהדרין",
+      "מוצרי תזונה ייעודיים",
+      "שמירה על המשקל"
+    ],
+    "image": "https://herbalife.co.il/wp-content/uploads/2018/10/Aloe-Drink_1.jpg",
+    "images": [
+      "https://herbalife.co.il/wp-content/uploads/2018/10/Aloe_Mango_800x800_.jpg",
+      "https://herbalife.co.il/wp-content/uploads/2018/10/Aloe-Drink_Mango_2.jpg",
+      "https://herbalife.co.il/wp-content/uploads/2018/10/Aloe-Drink_1.jpg",
+      "https://herbalife.co.il/wp-content/uploads/2018/10/Aloe-Drink_2-1.jpg",
+      "https://herbalife.co.il/wp-content/uploads/2018/10/Aloe-Drink_3.jpg"
+    ],
+    "flavors": [
+      {
+        "name": "מנגו",
+        "image": "https://herbalife.co.il/wp-content/uploads/2018/10/Aloe_Mango_800x800_.jpg",
+        "isRecommended": false
+      },
+      {
+        "name": "טבעי",
+        "image": "https://herbalife.co.il/wp-content/uploads/2018/10/Aloe-Drink_1.jpg",
+        "isRecommended": false
+      }
+    ],
+    "isRecommended": true,
+    "isPublished": true,
+    "isSample": false
+  },
+  {
+    "name": "Niteworks",
+    "slug": "niteworks",
+    "summary": "אבקה בטעם לימון עם ל-ארגינין, ל-ציטרולין, ויטמינים C ו-E וחומצה פולית.",
+    "description": "אבקה בטעם לימון עם ל-ארגינין, ל-ציטרולין, ויטמינים C ו-E וחומצה פולית. מנה: 5 ג' ביום.",
+    "category": "supplements",
+    "fullPrice": 628,
+    "salePrice": 440,
+    "sourceSections": [
+      "תזונה יעודית"
+    ],
+    "sourceCategories": [
+      "מוצרי תזונה ייעודיים"
+    ],
+    "image": "https://herbalife.co.il/wp-content/uploads/2023/02/0036_Niteworks_IL_1800x1800.jpg",
+    "images": [
+      "https://herbalife.co.il/wp-content/uploads/2023/02/0036_Niteworks_IL_1800x1800.jpg",
+      "https://herbalife.co.il/wp-content/uploads/2023/02/Niteworks_.jpg"
+    ],
+    "flavors": [
+      {
+        "name": "לימון",
+        "image": "https://herbalife.co.il/wp-content/uploads/2023/02/0036_Niteworks_IL_1800x1800.jpg",
+        "isRecommended": false
+      }
+    ],
+    "isRecommended": false,
+    "isPublished": true,
+    "isSample": false
+  },
+  {
+    "name": "SKIN קרם עיניים ממצק",
+    "slug": "skin-firming-eye-cream",
+    "summary": "",
+    "description": "",
+    "category": "care",
+    "fullPrice": 237,
+    "salePrice": 166,
+    "sourceSections": [],
+    "sourceCategories": [],
+    "image": "",
+    "images": [],
+    "flavors": [],
+    "isRecommended": false,
+    "isPublished": true,
+    "isSample": false
+  },
+  {
+    "name": "SKIN קרם לחות יומי לברק הטבעי של העור (50 מ\"ל)",
+    "slug": "skin-daily-glow-moisturizer",
+    "summary": "",
+    "description": "",
+    "category": "care",
+    "fullPrice": 294,
+    "salePrice": 206,
+    "sourceSections": [],
+    "sourceCategories": [],
+    "image": "",
+    "images": [],
+    "flavors": [],
+    "isRecommended": false,
+    "isPublished": true,
+    "isSample": false
+  },
+  {
+    "name": "SKIN קרם מחדש ללילה (50 מ\"ל)",
+    "slug": "skin-night-renewal-cream",
+    "summary": "",
+    "description": "",
+    "category": "care",
+    "fullPrice": 294,
+    "salePrice": 206,
+    "sourceSections": [],
+    "sourceCategories": [],
+    "image": "",
+    "images": [],
+    "flavors": [],
+    "isRecommended": false,
+    "isPublished": true,
+    "isSample": false
+  },
+  {
+    "name": "SKIN סרום ממזער קמטוטים (50 מ\"ל)",
+    "slug": "skin-line-minimizing-serum",
+    "summary": "",
+    "description": "",
+    "category": "care",
+    "fullPrice": 390,
+    "salePrice": 273,
+    "sourceSections": [],
+    "sourceCategories": [],
+    "image": "",
+    "images": [],
+    "flavors": [],
+    "isRecommended": false,
+    "isPublished": true,
+    "isSample": false
+  },
+  {
+    "name": "HERBAL ALOE תחליב ידיים וגוף",
+    "slug": "herbal-aloe-hand-body-lotion",
+    "summary": "",
+    "description": "",
+    "category": "care",
+    "fullPrice": 83,
+    "salePrice": 59,
+    "sourceSections": [],
+    "sourceCategories": [],
+    "image": "",
+    "images": [],
+    "flavors": [],
+    "isRecommended": false,
+    "isPublished": true,
+    "isSample": false
+  },
+  {
+    "name": "HERBAL ALOE שמפו מחזק",
+    "slug": "shampoo",
+    "summary": "שמפו על בסיס אלוורה עם חלבון חיטה, לשימוש יום-יומי.",
+    "description": "שמפו על בסיס אלוורה עם חלבון חיטה, לשימוש יום-יומי. ללא סולפטים ופרבנים.",
+    "category": "care",
+    "fullPrice": 84,
+    "salePrice": 59,
+    "sourceSections": [
+      "תזונה חיצונית – מוצרי טיפוח"
+    ],
+    "sourceCategories": [
+      "מוצרי טיפוח"
+    ],
+    "image": "https://herbalife.co.il/wp-content/uploads/2018/12/aloe-shampoo.jpg",
+    "images": [
+      "https://herbalife.co.il/wp-content/uploads/2018/12/aloe-shampoo.jpg"
+    ],
+    "flavors": [],
+    "isRecommended": false,
+    "isPublished": true,
+    "isSample": false
+  },
+  {
+    "name": "HERBAL ALOE מרכך מחזק",
+    "slug": "conditioner",
+    "summary": "מרכך שיער על בסיס אלוורה עם חלבון שעורה.",
+    "description": "מרכך שיער על בסיס אלוורה עם חלבון שעורה. ללא סולפטים ופרבנים.",
+    "category": "care",
+    "fullPrice": 84,
+    "salePrice": 59,
+    "sourceSections": [
+      "תזונה חיצונית – מוצרי טיפוח"
+    ],
+    "sourceCategories": [
+      "מוצרי טיפוח"
+    ],
+    "image": "https://herbalife.co.il/wp-content/uploads/2018/12/HERBAL-ALOE_Conditioner.jpg",
+    "images": [
+      "https://herbalife.co.il/wp-content/uploads/2018/12/HERBAL-ALOE_Conditioner.jpg"
+    ],
+    "flavors": [],
+    "isRecommended": false,
+    "isPublished": true,
+    "isSample": false
+  },
+  {
+    "name": "HL/Skin ג’ל לניקוי פנים",
+    "slug": "gelocleanser",
+    "summary": "ג'ל ניקוי מקציף לפנים מסדרת HL/Skin להסרת איפור, לכלוך ועודף שומן.",
+    "description": "ג'ל ניקוי מקציף לפנים מסדרת HL/Skin להסרת איפור, לכלוך ועודף שומן. לבוקר ולערב. ללא פרבנים וסולפטים.",
+    "category": "care",
+    "fullPrice": 158,
+    "salePrice": 111,
+    "sourceSections": [
+      "תזונה חיצונית – מוצרי טיפוח"
+    ],
+    "sourceCategories": [
+      "מוצרי טיפוח"
+    ],
+    "image": "https://herbalife.co.il/wp-content/uploads/2025/11/SHOT-02-f1.jpg",
+    "images": [
+      "https://herbalife.co.il/wp-content/uploads/2025/11/SHOT-02-f1.jpg",
+      "https://herbalife.co.il/wp-content/uploads/2025/11/CLEANSER_PRIMARY_FR_FP_SZ_IS_511K_HIGH.jpg"
+    ],
+    "flavors": [],
+    "isRecommended": false,
+    "isPublished": true,
+    "isSample": false
+  },
+  {
+    "name": "HL/Skin קרם עיניים מזין",
+    "slug": "eyecream",
+    "summary": "קרם עיניים קליל מסדרת HL/Skin עם אדנוזין, ניאצינאמיד וסקוואלן.",
+    "description": "קרם עיניים קליל מסדרת HL/Skin עם אדנוזין, ניאצינאמיד וסקוואלן. לשימוש בבוקר ובערב. ללא פרבנים.",
+    "category": "care",
+    "fullPrice": 198,
+    "salePrice": 139,
+    "sourceSections": [
+      "תזונה חיצונית – מוצרי טיפוח"
+    ],
+    "sourceCategories": [
+      "מוצרי טיפוח"
+    ],
+    "image": "https://herbalife.co.il/wp-content/uploads/2025/11/SHOT-09-f1.jpg",
+    "images": [
+      "https://herbalife.co.il/wp-content/uploads/2025/11/SHOT-09-f1.jpg",
+      "https://herbalife.co.il/wp-content/uploads/2025/11/Eye_PRIMARY_FR_FP_SZ_IS_515K_HIGH.jpg"
+    ],
+    "flavors": [],
+    "isRecommended": false,
+    "isPublished": true,
+    "isSample": false
+  },
+  {
+    "name": "HL/Skin סרום ניאצינאמיד 10%",
+    "slug": "serum",
+    "summary": "סרום על בסיס מים עם 10% ניאצינאמיד, ויטמין B5 וגליצרין.",
+    "description": "סרום על בסיס מים עם 10% ניאצינאמיד, ויטמין B5 וגליצרין. פעם ביום, בשילוב הדרגתי.",
+    "category": "care",
+    "fullPrice": 234,
+    "salePrice": 164,
+    "sourceSections": [
+      "תזונה חיצונית – מוצרי טיפוח"
+    ],
+    "sourceCategories": [
+      "מוצרי טיפוח"
+    ],
+    "image": "https://herbalife.co.il/wp-content/uploads/2025/11/SHOT-03-f2.jpg",
+    "images": [
+      "https://herbalife.co.il/wp-content/uploads/2025/11/SHOT-03-f2.jpg"
+    ],
+    "flavors": [],
+    "isRecommended": false,
+    "isPublished": true,
+    "isSample": false
+  },
+  {
+    "name": "HL/Skin קרם למיצוק מרקם העור",
+    "slug": "tensioncream",
+    "summary": "קרם לחות קטיפתי מסדרת HL/Skin למראה עור מוצק יותר, עם אדנוזין, ניאצינאמיד וסקוואלן.",
+    "description": "קרם לחות קטיפתי מסדרת HL/Skin למראה עור מוצק יותר, עם אדנוזין, ניאצינאמיד וסקוואלן. לשימוש בבוקר ובערב. ללא פרבנים.",
+    "category": "care",
+    "fullPrice": 260,
+    "salePrice": 182,
+    "sourceSections": [
+      "תזונה חיצונית – מוצרי טיפוח"
+    ],
+    "sourceCategories": [
+      "מוצרי טיפוח"
+    ],
+    "image": "https://herbalife.co.il/wp-content/uploads/2025/11/Right.jpg",
+    "images": [
+      "https://herbalife.co.il/wp-content/uploads/2025/11/Right.jpg",
+      "https://herbalife.co.il/wp-content/uploads/2025/11/TENSION_PRIMARY_FR_FP_SZ_IS_513K_HIGH.jpg"
+    ],
+    "flavors": [],
+    "isRecommended": false,
+    "isPublished": true,
+    "isSample": false
+  },
+  {
+    "name": "HL/Skin קרם מזין לידיים ולגוף",
+    "slug": "handbodylotion",
+    "summary": "תחליב לחות קליל לידיים ולגוף מסדרת HL/Skin, עם 6% סקוואלן וגליצרין.",
+    "description": "תחליב לחות קליל לידיים ולגוף מסדרת HL/Skin, עם 6% סקוואלן וגליצרין. ללא פרבנים.",
+    "category": "care",
+    "fullPrice": 122,
+    "salePrice": 86,
+    "sourceSections": [
+      "תזונה חיצונית – מוצרי טיפוח"
+    ],
+    "sourceCategories": [
+      "מוצרי טיפוח"
+    ],
+    "image": "https://herbalife.co.il/wp-content/uploads/2025/11/SHOT-05-f1.jpg",
+    "images": [
+      "https://herbalife.co.il/wp-content/uploads/2025/11/SHOT-05-f1.jpg",
+      "https://herbalife.co.il/wp-content/uploads/2025/11/BODY_PRIMARY_FR_FP_SZ_IS_514K_HIGH.jpg"
+    ],
+    "flavors": [],
+    "isRecommended": false,
+    "isPublished": true,
+    "isSample": false
+  },
+  {
+    "name": "HL/Skin קרם לילה",
+    "slug": "nightcream",
+    "summary": "קרם לילה לפנים מסדרת HL/Skin עם גליצרין וסקוואלן.",
+    "description": "קרם לילה לפנים מסדרת HL/Skin עם גליצרין וסקוואלן. למריחה בערב על עור נקי. ללא פרבנים. מכיל ויטמין A, ולא מומלץ בהריון.",
+    "category": "care",
+    "fullPrice": 260,
+    "salePrice": 182,
+    "sourceSections": [
+      "תזונה חיצונית – מוצרי טיפוח"
+    ],
+    "sourceCategories": [
+      "מוצרי טיפוח",
+      "מוצרים חדשים"
+    ],
+    "image": "https://herbalife.co.il/wp-content/uploads/2026/05/SHOT-08-f1.jpg",
+    "images": [
+      "https://herbalife.co.il/wp-content/uploads/2026/05/SHOT-08-f1.jpg",
+      "https://herbalife.co.il/wp-content/uploads/2026/05/REVITALISE_PRIMARY_FR_IS_SZ_HIGH-3.jpg",
+      "https://herbalife.co.il/wp-content/uploads/2026/05/REVITALISE_PRIMARY_FR_IS_SZ_HIGH-6.jpg"
+    ],
+    "flavors": [],
+    "isRecommended": false,
+    "isPublished": true,
+    "isSample": false
+  }
+]

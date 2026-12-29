@@ -1,18 +1,10 @@
-import { Article, Product } from '../models/catalog.ts'
+import catalog from '../../data/products-priced.json' with { type: 'json' }
+import { Product } from '../models/catalog.ts'
+import { Article, Recommendation } from '../models/content.ts'
+import { importProducts } from './importProducts.ts'
 
+// כתבות והמלצות לדוגמה. המוצרים נטענים מקובץ הקטלוג
 const common = { isPublished: true, isSample: true }
-
-// נתוני הדגמה בלבד: לא מוצרים אמיתיים ולא מחירים אמיתיים
-const PRODUCTS = [
-  { name: 'שייק לדוגמה', category: 'shakes', listPrice: 20000, salePrice: 14000 },
-  { name: 'טבליות לדוגמה', category: 'tablets', listPrice: 12000, salePrice: 8400 },
-  { name: 'תוסף לדוגמה', category: 'supplements', listPrice: 15000, salePrice: 10500 },
-  { name: 'מוצר טיפוח לדוגמה', category: 'care', listPrice: 10000, salePrice: 7000 },
-  { name: 'בקבוק לדוגמה', category: 'bottles', listPrice: 5000, salePrice: 3500 },
-  { name: 'חבילה לדוגמה', category: 'bundles', listPrice: 90000, salePrice: 63000 },
-].map((p) => ({ ...p, ...common, isRecommended: true, summary: 'תיאור קצר של המוצר יופיע כאן.',
-  description: 'כאן יופיע הפירוט המלא של המוצר: מה הוא מכיל, איך משתמשים בו, גודל האריזה וטעמים.',
-}))
 
 const ARTICLES = [
   { slug: 'breakfast-planning', title: 'איך מתכננים ארוחת בוקר' },
@@ -22,11 +14,19 @@ const ARTICLES = [
 ].map((a) => ({
   ...a,
   ...common,
-  summary: 'כתבת דוגמה. כאן יופיע תקציר קצר.',
-  body: 'זוהי כתבת דוגמה. הטקסט האמיתי ייכתב ויאושר לפני פתיחת האתר.',
+  subtitle: 'כתבת דוגמה. כאן תופיע כותרת המשנה.',
+  publishDate: new Date('2026-12-01'),
+  phrases: [1, 2].map((n) => ({ subtitle: `כותרת חלק ${n}`, text: 'הטקסט האמיתי ייכתב ויאושר לפני פתיחת האתר.' })),
+}))
+
+const RECOMMENDATIONS = [1, 2, 3].map((n) => ({
+  fullName: { firstName: 'שם', lastName: `לדוגמה ${n}` },
+  recommendation: 'כאן תופיע המלצה אמיתית, באישור מי שכתב אותה.',
+  isSample: true,
 }))
 
 export async function seedSampleData() {
-  if (!(await Product.exists({}))) await Product.insertMany(PRODUCTS)
+  if (!(await Product.exists({}))) await importProducts(catalog)
   if (!(await Article.exists({}))) await Article.insertMany(ARTICLES)
+  if (!(await Recommendation.exists({}))) await Recommendation.insertMany(RECOMMENDATIONS)
 }

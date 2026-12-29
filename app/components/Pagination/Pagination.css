@@ -1,0 +1,6 @@
+@layer components {
+  .pagination { margin-block: 2rem; }
+  .pagination ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem; }
+  .pagination a { display: grid; place-items: center; min-width: 2.75rem; height: 2.75rem; padding-inline: 0.8rem; border: 1px solid var(--control); border-radius: 2rem; background: #fff; text-decoration: none; }
+  .pagination a[aria-current='page'] { background: var(--brand); border-color: var(--brand); color: #fff; }
+}

@@ -3,7 +3,7 @@ import { useEffect, useId, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router'
 import { SHIPPING } from '../../../shared/business.ts'
 import { CATEGORIES, type ProductCardData } from '../../../shared/catalog.ts'
-import { addToCart, setQuantity, useCart } from '../../lib/cart.ts'
+import { addToCart, cartKey, setQuantity, useCart } from '../../lib/cart.ts'
 import { Prices } from '../ProductCard/Prices.tsx'
 import { ProductImage } from '../ProductCard/ProductImage.tsx'
 import { QuantityPicker } from '../QuantityPicker/QuantityPicker.tsx'
@@ -16,6 +16,10 @@ export function ProductDialog({ product, onClose }: { product: ProductCardData; 
   const cart = useCart()
   const [qty, setQty] = useState(1)
   const [added, setAdded] = useState('')
+  const [flavor, setFlavor] = useState(() => (product.flavors.find((f) => f.isRecommended) ?? product.flavors[0])?.name)
+  const image = product.flavors.find((f) => f.name === flavor)?.image || product.image
+  const key = cartKey(product.id, flavor)
+  const fullName = flavor ? `${product.name} (${flavor})` : product.name
 
   useEffect(() => {
     if (!dialog.current?.open) dialog.current?.showModal()
@@ -24,13 +28,13 @@ export function ProductDialog({ product, onClose }: { product: ProductCardData; 
   const close = () => dialog.current?.close()
 
   function add() {
-    addToCart(product.id, qty)
-    setAdded(`${qty} × ${product.name} נוסף לסל`)
+    addToCart(key, qty)
+    setAdded(`${qty} × ${fullName} נוסף לסל`)
   }
 
   function buyNow() {
     // לא מוסיפים פעמיים אם המוצר כבר הוסף מהחלון הזה
-    setQuantity(product.id, Math.max(cart?.[product.id] ?? 0, qty))
+    setQuantity(key, Math.max(cart?.[key] ?? 0, qty))
     close()
     navigate('/he/cart')
   }
@@ -47,7 +51,7 @@ export function ProductDialog({ product, onClose }: { product: ProductCardData; 
         <button type="button" className="product-dialog-close" onClick={close} aria-label="סגירה">
           ×
         </button>
-        <ProductImage product={product} />
+        <ProductImage product={{ ...product, image }} />
         <div>
           <p className="tag">
             {CATEGORIES[product.category]}
@@ -55,10 +59,21 @@ export function ProductDialog({ product, onClose }: { product: ProductCardData; 
           </p>
           <h2 id={titleId}>{product.name}</h2>
           <p>{product.description || product.summary}</p>
-          <Prices sale={product.salePrice} list={product.listPrice} />
+          <Prices sale={product.salePrice} full={product.fullPrice} />
           <p className="product-dialog-shipping">
             משלוח {SHIPPING.fee} ₪, חינם בהזמנה מעל {SHIPPING.freeFrom} ₪. אספקה עד {SHIPPING.businessDays} ימי עסקים.
           </p>
+          {product.flavors.length > 0 && (
+            <fieldset className="flavors">
+              <legend>טעם</legend>
+              {product.flavors.map((f) => (
+                <label key={f.name}>
+                  <input type="radio" name={titleId} checked={flavor === f.name} onChange={() => setFlavor(f.name)} />
+                  <span>{f.name}</span>
+                </label>
+              ))}
+            </fieldset>
+          )}
           <QuantityPicker value={qty} onChange={setQty} label={`כמות: ${product.name}`} />
           <p className="actions">
             <button type="button" onClick={add}>

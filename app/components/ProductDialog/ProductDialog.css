@@ -6,9 +6,17 @@
   .product-dialog img { border-radius: 0.75rem; }
   .product-dialog-close { position: absolute; top: 0.75rem; inset-inline-end: 0.75rem; width: 2.5rem; height: 2.5rem; padding: 0; border-radius: 50%; background: #fff; color: var(--ink); border-color: var(--control); font-size: 1.5rem; line-height: 1; }
   .product-dialog-shipping { color: var(--muted); font-size: 0.9rem; }
+  .product-dialog .flavors { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 1rem; padding: 0; border: 0; min-width: 0; }
+  .product-dialog .flavors legend { font-weight: 700; margin-block-end: 0.35rem; }
+  .product-dialog .flavors label { position: relative; cursor: pointer; }
+  .product-dialog .flavors input { position: absolute; opacity: 0; }
+  .product-dialog .flavors span { display: block; padding: 0.25rem 0.8rem; border: 1px solid var(--control); border-radius: 2rem; }
+  .product-dialog .flavors input:checked + span { background: var(--brand); border-color: var(--brand); color: #fff; }
+  .product-dialog .flavors input:focus-visible + span { outline: 3px solid #1a73e8; outline-offset: 2px; }
   :root:has(.product-dialog[open]) { overflow: hidden; }
 
   @media (max-width: 40rem) {
     .product-dialog-body { grid-template-columns: 1fr; padding-inline: 1rem; }
+    .product-dialog .product-image { aspect-ratio: auto; height: 13rem; }
   }
 }
