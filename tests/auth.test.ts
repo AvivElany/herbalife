@@ -180,3 +180,19 @@ test('profile update and logout', async () => {
   assert.equal((await call('POST', '/api/auth/logout')).status, 204)
   assert.equal((await call('GET', '/api/me')).data.user, null)
 })
+
+test('the cart is saved per account', async () => {
+  const guest = client()
+  assert.equal((await guest('GET', '/api/me/cart')).status, 401)
+
+  const call = client()
+  const { data } = await call('POST', '/api/auth/register', newCustomer('cart@example.test'))
+  const userId = data.user.id
+  const items = { 'aaaaaaaaaaaaaaaaaaaaaaaa|וניל': 2, bbbbbbbbbbbbbbbbbbbbbbbb: 1 }
+  assert.equal((await call('PUT', '/api/me/cart', { userId, items })).status, 204)
+  assert.deepEqual(((await call('GET', '/api/me/cart')).data as unknown as { items: unknown }).items, items)
+
+  assert.equal((await call('PUT', '/api/me/cart', { userId: 'someone-else', items })).status, 409)
+  assert.equal((await call('PUT', '/api/me/cart', { userId, items: { nope: 1 } })).status, 400)
+  assert.equal((await call('PUT', '/api/me/cart', { userId, items: { bbbbbbbbbbbbbbbbbbbbbbbb: 100 } })).status, 400)
+})

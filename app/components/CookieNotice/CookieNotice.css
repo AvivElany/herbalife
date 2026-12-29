@@ -1,0 +1,11 @@
+@layer components {
+  .cookie-notice { position: fixed; z-index: 20; inset-block-end: 1rem; inset-inline: 1rem; margin-inline: auto; max-width: 40rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 0.5rem 1rem; padding: 0.8rem 1.1rem; background: #fff; border: 1px solid var(--line); border-radius: 1.25rem; box-shadow: 0 12px 40px -12px rgb(18 64 31 / 45%); font-size: 0.9rem; }
+  .cookie-notice p { flex: 1 1 16rem; margin: 0; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .cookie-notice { animation: cookie-in 0.4s ease-out; }
+  }
+  @keyframes cookie-in {
+    from { opacity: 0; translate: 0 1rem; }
+  }
+}

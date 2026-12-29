@@ -16,6 +16,7 @@ export interface UserDoc {
   sessionVersion: number
   termsAcceptedAt?: Date
   termsVersion?: string
+  cart: { key: string; qty: number }[]
   createdAt: Date
 }
 
@@ -33,6 +34,7 @@ const schema = new mongoose.Schema<UserDoc>(
     sessionVersion: { type: Number, default: 0 },
     termsAcceptedAt: Date,
     termsVersion: String,
+    cart: [{ _id: false, key: String, qty: Number }],
   },
   { timestamps: true },
 )
