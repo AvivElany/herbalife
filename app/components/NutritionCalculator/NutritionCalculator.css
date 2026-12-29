@@ -1,0 +1,51 @@
+@layer components {
+  .calculator { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 1.5rem; align-items: start; margin-block: 1.5rem; }
+  .calc-panel { background: #fff; border: 1px solid var(--line); border-radius: 1.25rem; padding: clamp(1.25rem, 3vw, 2rem); box-shadow: var(--shadow); }
+  .calc-panel h2 { margin: 0 0 1rem; font-size: 1.3rem; }
+
+  /* ---------- טופס ---------- */
+  .calculator form { max-width: none; gap: 1.1rem; }
+  .calculator label { font-weight: 600; font-size: 0.95rem; }
+  .calculator input[type='number'] { width: 100%; min-width: 0; font-weight: 400; background: var(--sand); }
+  .calculator .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; align-items: end; }
+  .calculator fieldset { display: grid; grid-template-columns: 1fr 1fr; margin: 0; padding: 0; border: 0; }
+  .calculator legend { padding: 0; margin-bottom: 0.25rem; font-weight: 600; font-size: 0.95rem; }
+  .calculator fieldset label { position: relative; display: block; text-align: center; cursor: pointer; }
+  .calculator fieldset input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+  .calculator fieldset span { display: block; padding: 0.55rem; border: 1px solid var(--control); background: var(--sand); pointer-events: none; }
+  .calculator fieldset label:first-of-type span { border-radius: 0 0.6rem 0.6rem 0; }
+  .calculator fieldset label:last-of-type span { border-radius: 0.6rem 0 0 0.6rem; border-inline-start: 0; }
+  .calculator fieldset input:checked + span { background: var(--brand); border-color: var(--brand); color: #fff; }
+  .calculator fieldset input:focus-visible + span { outline: 3px solid #1a73e8; outline-offset: 2px; }
+  .calculator button[type='submit'] { padding-block: 0.75rem; margin-top: 0.25rem; }
+
+  /* ---------- תוצאות ---------- */
+  .calc-empty { display: grid; place-content: center; min-height: 18rem; text-align: center; color: var(--muted); }
+  .calc-empty h2 { margin-bottom: 0.25rem; }
+  .calc-results p { margin: 0; }
+  .calories { background: radial-gradient(circle at 85% 0%, #2f7d22, var(--deep) 70%); color: #fff; border-radius: 1rem; padding: 1.25rem; text-align: center; }
+  .calories strong { font-size: 3rem; line-height: 1.1; }
+  .calc-results .bmr { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem; margin-top: 0.75rem; padding: 0.6rem 1rem; border: 1px solid var(--line); border-radius: 0.8rem; background: var(--sand); }
+  .bmr small { color: var(--muted); margin-inline-start: 0.4rem; }
+  .bmr strong { font-size: 1.6rem; color: var(--deep); }
+  .macro-bar { display: flex; gap: 3px; height: 0.6rem; margin-block: 1.25rem 0.75rem; border-radius: 1rem; overflow: hidden; }
+  .macro-bar span { flex-basis: 0; }
+  .macros { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem; list-style: none; margin: 0; padding: 0; text-align: center; }
+  .macros li { display: grid; background: var(--sand); border: 1px solid var(--line); border-top: 4px solid; border-radius: 0.8rem; padding: 0.6rem 0.25rem; }
+  .macros strong { font-size: 1.8rem; line-height: 1.2; color: var(--deep); }
+  .macros small { color: var(--muted); }
+  .bmi { margin-block: 1.5rem 1.25rem; }
+  .bmi p { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.75rem; }
+  .bmi p strong { font-size: 1.6rem; color: var(--deep); }
+  .bmi p span { margin-inline-start: auto; border: 2px solid; border-radius: 2rem; padding: 0.1rem 0.8rem; font-weight: 600; font-size: 0.9rem; }
+  .bmi-scale { position: relative; display: flex; height: 0.6rem; }
+  .bmi-scale span { flex-basis: 0; }
+  .bmi-scale span:first-child { border-radius: 0 1rem 1rem 0; }
+  .bmi-scale span:last-of-type { border-radius: 1rem 0 0 1rem; }
+  .bmi-scale i { position: absolute; top: -0.3rem; width: 0.4rem; height: 1.2rem; margin-inline-start: -0.2rem; border-radius: 1rem; background: var(--ink); box-shadow: 0 0 0 2px #fff; }
+  .calc-results .goal { background: var(--tint); border-radius: 0.8rem; padding: 0.75rem 1rem; }
+
+  @media (max-width: 48rem) {
+    .calculator { grid-template-columns: 1fr; }
+  }
+}

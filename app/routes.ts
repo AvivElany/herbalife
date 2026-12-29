@@ -9,6 +9,7 @@ export default [
     route('articles', 'routes/articles.tsx'),
     route('articles/:slug', 'routes/article.tsx'),
     route('recommendations', 'routes/recommendations.tsx'),
+    route('calculator', 'routes/calculator.tsx'),
     route('faq', 'routes/faq.tsx'),
     route('contact', 'routes/contact.tsx'),
     route('cancel', 'routes/cancel.tsx'),

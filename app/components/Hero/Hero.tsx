@@ -17,7 +17,7 @@ export function Hero({ discount }: { discount: number }) {
             לכל המוצרים
           </Link>
           <Link to="/he/contact" className="button ghost">
-            לדבר עם אבישי
+            דברו איתי
           </Link>
         </p>
       </div>

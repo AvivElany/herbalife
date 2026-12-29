@@ -74,7 +74,7 @@ test('legal pages and the cancellation link are served from the home page', asyn
     assert.match(home, new RegExp(`href="/he/${path}"`), path)
     assert.equal((await page(`/he/${path}`)).status, 200, path)
   }
-  for (const path of ['products', 'articles', 'recommendations', 'faq', 'contact']) assert.equal((await page(`/he/${path}`)).status, 200, path)
+  for (const path of ['products', 'articles', 'recommendations', 'calculator', 'faq', 'contact']) assert.equal((await page(`/he/${path}`)).status, 200, path)
   assert.equal((await page('/he/articles/none')).status, 404)
   assert.equal((await page('/he')).headers.get('x-robots-tag'), 'noindex, nofollow')
 })

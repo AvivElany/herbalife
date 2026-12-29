@@ -8,6 +8,7 @@ const MAIN_LINKS = [
   { to: '/he/products', label: 'מוצרים' },
   { to: '/he/articles', label: 'כתבות' },
   { to: '/he/recommendations', label: 'המלצות' },
+  { to: '/he/calculator', label: 'מחשבון תזונה' },
   { to: '/he/faq', label: 'שאלות נפוצות' },
   { to: '/he/contact', label: 'צור קשר' },
 ]
